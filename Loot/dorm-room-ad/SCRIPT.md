@@ -2,7 +2,7 @@
 
 9:16 · 1080×1920 · ~27 s · fast cut: AI B-roll (Higgsfield **MAGI-2**) intercut with the real LOOT app screens in a 3D phone.
 Audience: young creators who might sign up. Built on the brand line *"A student in a dorm room with a smartphone is more powerful than a Madison Avenue boardroom."*
-VO: same voice as the explainer ("Dylan", Higgsfield TTS), punchy. Look: the LOOT system from the explainer (off-white, black Anton, Digital Mint #98FF98, Slate #7B7D9E, Space Mono HUD, mint torn slash).
+VO: Higgsfield TTS, a new voice (not Dylan), chosen from 4 auditions in voices/auditions/, punchy. Look: the LOOT system from the explainer (off-white, black Anton, Digital Mint #98FF98, Slate #7B7D9E, Space Mono HUD, mint torn slash).
 B-roll world: young Indian creators in real Indian city settings (the app is in ₹ with UPI), warm and raw, phone-shot feel; no readable text, no logos.
 
 | # | Time | Visual (🎬 B-roll · 📱 app screen) | On-screen type | VO |

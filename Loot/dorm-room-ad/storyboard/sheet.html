@@ -1,0 +1,53 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Anton;src:url(../fonts/anton-latin-400-normal.woff2)}
+@font-face{font-family:SpaceMono;font-weight:400;src:url(../fonts/space-mono-latin-400-normal.woff2)}
+@font-face{font-family:SpaceMono;font-weight:700;src:url(../fonts/space-mono-latin-700-normal.woff2)}
+@font-face{font-family:Inter;font-weight:500;src:url(../fonts/inter-latin-500-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(../fonts/inter-latin-700-normal.woff2)}
+@font-face{font-family:Inter;font-weight:900;src:url(../fonts/inter-latin-900-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(../fonts/inter-latin-ext-700-normal.woff2);unicode-range:U+20A0-20C0}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:2080px;background:#F5F5F5;font-family:Inter;color:#111;padding:56px 52px 60px}
+header{display:flex;align-items:flex-end;gap:30px;margin-bottom:38px;border-bottom:5px solid #111;padding-bottom:26px}
+header .logo{font:400 110px/0.9 Anton;letter-spacing:.01em;position:relative}
+header .logo img{position:absolute;left:-30px;width:calc(100% + 60px);top:22%;height:56%;transform:rotate(-14deg)}
+header h1{font:400 62px/1 Anton;text-transform:uppercase}
+header p{margin-left:auto;font:400 22px/1.55 SpaceMono;color:#7B7D9E;text-align:right}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+.p{background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 8px 24px rgba(17,17,30,.07);border:2px solid #e6e6e6}
+.p img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-bottom:2px solid #eee}
+.c{padding:20px 22px 22px}
+.h{display:flex;align-items:center;gap:12px;font:900 21px Inter;text-transform:uppercase}
+.h .n{min-width:40px;height:34px;border-radius:8px;background:#111;color:#98FF98;display:flex;align-items:center;justify-content:center;font:700 19px SpaceMono}
+.h .k{font:700 15px SpaceMono;padding:3px 8px;border-radius:6px;background:#EFEFF5;color:#7B7D9E}
+.h .t{margin-left:auto;font:700 17px SpaceMono;color:#7B7D9E;text-transform:none}
+.v{margin-top:12px;font:500 17.5px/1.5 Inter;color:#222}
+.vo{margin-top:12px;padding:11px 14px;border-radius:12px;background:#EFFFEF;border:2px solid #98FF98;font:700 17.5px/1.45 Inter}
+.vo b{font:700 15px SpaceMono;color:#1E7A35;margin-right:6px}
+.m{margin-top:10px;font:400 15px/1.5 SpaceMono;color:#7B7D9E}
+.legend{background:#111;color:#fff;border-radius:26px;padding:34px 32px;display:flex;flex-direction:column;gap:18px}
+.legend h2{font:400 50px/1 Anton;text-transform:uppercase}
+.legend h3{font:700 16px SpaceMono;color:#98FF98;letter-spacing:.1em;margin-bottom:6px}
+.legend p{font:500 18px/1.5 Inter;color:#ddd}
+.legend img{width:100%;border-radius:16px}
+</style></head><body>
+<header><div class="logo">LOOT<img src="../brand/slash.svg"></div><h1>"A Dorm Room. A Phone." · B-roll ad · storyboard</h1>
+<p>9:16 · 1080×1920 · ≈27 s · MAGI-2 B-roll + real app screens<br>key frames below = the first frames of the clips · VO: pick from 4 auditions</p></header>
+<div class="grid" id="g"></div>
+<script>
+const P=[
+['s1','🎬','Dorm room','0:00–0:02.4','Night hostel room. She clicks the ring light on, phone propped on textbooks; handheld push-in. Viewfinder HUD over the footage.','A dorm room. A phone.','MAGI-2: ring light flickers on, she settles back, slow push-in'],
+['s2','🎬','Boardroom','0:02.4–0:04.4','Cold, empty glass boardroom, desaturated; slow dolly down the table. BOARDROOM. slams in and the mint slash rips through it.','More firepower than any boardroom.','MAGI-2: slow dolly forward · rip SFX + bass hit'],
+['s3','🎬','Pickup → app','0:04.4–0:06.8','She holds the phone to camera; its blank screen carries the real LOOT marketplace (tracked per frame). Camera pushes through the screen into the 3D phone.','This is LOOT. Brands post paid video missions.','MAGI-2: phone moves toward lens · screen replacement · match cut'],
+['s4','📱','① Pick a mission','0:06.8–0:09.6','Loot tab → tap Morning Ritual Reel → Guaranteed Reward ₹4,500 card lifts out of the phone in 3D.','Pick one with a guaranteed reward,','Tap ring · push-in on the reward · coin tick'],
+['s5','📱','② Follow the brief','0:09.6–0:12.0','Brief tabs; tap Copy Hook, the hook card flies out, the scene-by-scene card fans out behind.','follow the ready-made brief,','Tab clicks · copy blip'],
+['s6','🎬','Film it','0:12.0–0:14.2','Sunlit kitchen, she films herself holding a blank coffee pouch to camera. REC HUD, timecode, TAKE_01.','film it on your phone,','MAGI-2: handheld selfie wobble, she laughs · shutter click'],
+['s7','📱','③ Drop the loot','0:14.2–0:16.6','Studio console: tap TRANSMIT TO BRAND; the track fills Approved → Submitted → Paid.','and drop the loot.','Send whoosh · track ticks'],
+['s8','🎬','Notifications','0:16.6–0:19.6','Auto-rickshaw through the city; she glances at her phone and grins. Two LOOT notifications slide in: Video approved ✓ · Bag Secured. +₹4,500.','Approved? Bag secured…','MAGI-2: street rushing past, her grin · notification pings + cha-ching'],
+['s9','📱','Stash → UPI','0:19.6–0:22.0','My Stash: balance card lifts out, Withdrawal to UPI row highlights; mint field behind.','…cash out straight to UPI.','Counter roll · pop'],
+['s10','🎬','Payoff','0:22.0–0:24.6','Golden-hour rooftop, she and friends crowd round the phone, celebrating. NO BOSS. / NO SCHEDULE.','No boss. No schedule.','MAGI-2: slow-motion cheer, flare · bass hits per line'],
+['s11','◼','End card','0:24.6–0:27.0','The guide\'s lockup: bracket-L + LOOT, SECURE THE BAG., money bag, DOWNLOAD LOOT →.','LOOT. Secure the bag.','Final rip + hit · music button-ends']];
+document.getElementById('g').innerHTML=P.map((p,i)=>`<div class="p"><img src="${p[0]}.jpg"><div class="c"><div class="h"><span class="n">${String(i+1).padStart(2,'0')}</span>${p[2]}<span class="t">${p[3]}</span></div><div class="v">${p[4]}</div><div class="vo"><b>VO</b>${p[5]}</div><div class="m">${p[6]}</div></div></div>`).join('')+
+`<div class="legend"><h2>The creator & the B-roll</h2><img src="../reference/creator.png" style="height:330px;object-fit:cover;object-position:50% 20%"><div><h3>ONE FICTIONAL CREATOR</h3><p>Generated once, then used as the reference for every key frame, so she's the same person in all 6 shots.</p></div><div><h3>MAGI-2 · 6 CLIPS</h3><p>Each key frame becomes the clip's first frame. 9:16, 1080p, 5 s, no generated audio. ≈12.5 credits a clip, ≈75 total.</p></div></div>`;
+</script></body></html>

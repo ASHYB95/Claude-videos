@@ -1,0 +1,158 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Anton;src:url(../fonts/anton-latin-400-normal.woff2)}
+@font-face{font-family:Anton;src:url(../fonts/anton-latin-ext-400-normal.woff2);unicode-range:U+0100-02AF,U+20A0-20C0}
+@font-face{font-family:SpaceMono;font-weight:400;src:url(../fonts/space-mono-latin-400-normal.woff2)}
+@font-face{font-family:SpaceMono;font-weight:700;src:url(../fonts/space-mono-latin-700-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(../fonts/inter-latin-700-normal.woff2)}
+@font-face{font-family:Inter;font-weight:800;src:url(../fonts/inter-latin-800-normal.woff2)}
+@font-face{font-family:Inter;font-weight:900;src:url(../fonts/inter-latin-900-normal.woff2)}
+@font-face{font-family:Inter;font-weight:900;src:url(../fonts/inter-latin-ext-900-normal.woff2);unicode-range:U+20A0-20C0}
+@font-face{font-family:Inter;font-weight:700;src:url(../fonts/inter-latin-ext-700-normal.woff2);unicode-range:U+20A0-20C0}
+:root{--mint:#98FF98;--slate:#7B7D9E;--paper:#F5F5F5;--ink:#111111;--green:#1E7A35}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#222;width:1080px}
+.frame{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--paper);margin-bottom:40px}
+.grid::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(123,125,158,.22) 2px,transparent 2.2px);background-size:54px 54px;background-position:27px 27px}
+.abs{position:absolute}
+.bimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scrim{position:absolute;left:0;right:0;bottom:0;height:900px;background:linear-gradient(180deg,rgba(17,17,17,0),rgba(17,17,17,.62))}
+.scrimT{position:absolute;left:0;right:0;top:0;height:700px;background:linear-gradient(0deg,rgba(17,17,17,0),rgba(17,17,17,.5))}
+.shout{position:absolute;font-family:Anton;text-transform:uppercase;line-height:1.02;color:var(--ink);letter-spacing:.005em;white-space:nowrap}
+.w{color:#fff;text-shadow:0 8px 40px rgba(0,0,0,.35)}
+.mintbox{display:inline-block;background:var(--mint);color:var(--ink);line-height:1.04;padding:.01em .07em 0;margin-left:-.07em;text-shadow:none}
+.mono{font-family:SpaceMono}
+.hud{position:absolute;inset:0;z-index:50}
+.hud .c{position:absolute;width:66px;height:66px;border:0 solid var(--slate)}
+.hud.wh .c{border-color:rgba(255,255,255,.85)}
+.hud .tl{left:46px;top:46px;border-left-width:5px;border-top-width:5px}
+.hud .tr{right:46px;top:46px;border-right-width:5px;border-top-width:5px}
+.hud .bl{left:46px;bottom:46px;border-left-width:5px;border-bottom-width:5px}
+.hud .br{right:46px;bottom:46px;border-right-width:5px;border-bottom-width:5px}
+.hud .rec{position:absolute;right:96px;top:96px;font:700 28px SpaceMono;color:var(--slate);display:flex;align-items:center;gap:12px}
+.hud.wh .rec{color:#fff}
+.hud .rec i{width:20px;height:20px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px var(--ink)}
+.hud .mark{position:absolute;right:96px;bottom:150px;font:400 52px Anton;color:var(--ink);line-height:1}
+.hud.wh .mark{color:#fff}
+.stage{position:absolute;inset:0;perspective:2600px}
+.phone{position:absolute;width:600px;padding:16px;border-radius:94px;background:linear-gradient(145deg,#3a3a3e,#151517 40%,#2a2a2d);box-shadow:inset 0 0 0 3px #4a4a4f,inset 0 0 0 7px #0c0c0d,0 60px 120px rgba(17,17,30,.28),0 18px 40px rgba(17,17,30,.18)}
+.phone .scr{position:relative;width:568px;height:1231px;border-radius:78px;overflow:hidden;background:#fff}
+.phone .scr img{display:block;width:100%}
+.phone .island{position:absolute;left:50%;top:34px;width:168px;height:48px;margin-left:-84px;border-radius:30px;background:#000}
+.pop{position:absolute;display:block;box-shadow:0 50px 90px rgba(17,17,30,.25),0 14px 30px rgba(17,17,30,.16)}
+.tap{position:absolute;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;border:6px solid var(--ink);background:rgba(152,255,152,.55);box-shadow:0 0 0 18px rgba(152,255,152,.35)}
+.num{position:absolute;display:flex;align-items:center;gap:26px}
+.num b{width:130px;height:130px;border-radius:50%;background:var(--mint);border:6px solid var(--ink);display:flex;align-items:center;justify-content:center;font:400 86px Anton;color:var(--ink)}
+.num span{font:400 150px/1 Anton;text-transform:uppercase;color:var(--ink)}
+.slash{position:absolute;display:block}
+.toast{position:absolute;left:70px;width:940px;border-radius:44px;background:rgba(250,250,250,.92);box-shadow:0 30px 70px rgba(0,0,0,.28);padding:28px 34px;display:flex;gap:26px;align-items:center}
+.toast .ic{width:104px;height:104px;border-radius:26px;background:var(--ink);position:relative;flex:none}
+.toast .ic::before{content:"";position:absolute;left:26px;top:22px;width:18px;height:60px;background:var(--mint)}
+.toast .ic::after{content:"";position:absolute;left:26px;top:64px;width:54px;height:18px;background:var(--mint)}
+.toast .t{flex:1}
+.toast .a{display:flex;justify-content:space-between;font:700 26px Inter;color:#6b6b74;letter-spacing:.06em}
+.toast .m{font:900 44px Inter;color:var(--ink);margin-top:4px;letter-spacing:-.01em}
+.bracket{position:absolute}
+.bracket::before,.bracket::after{content:"";position:absolute;background:var(--ink)}
+.bracket::before{left:0;top:0;bottom:0;width:var(--t)}
+.bracket::after{left:0;right:0;bottom:0;height:var(--t)}
+</style></head><body>
+
+<!-- 1 DORM -->
+<section class="frame" id="s1">
+ <img class="bimg" src="../reference/b1_dorm.png"><div class="scrim"></div>
+ <div class="hud wh"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i><div class="rec"><i></i>REC</div></div>
+ <div class="shout w" style="left:84px;top:1290px;font-size:170px">A DORM ROOM.<br><span class="mintbox">A PHONE.</span></div>
+</section>
+
+<!-- 2 BOARDROOM -->
+<section class="frame" id="s2">
+ <img class="bimg" src="../reference/b2_boardroom.png" style="filter:saturate(.45) brightness(.8)">
+ <div class="hud wh"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i><div class="rec"><i></i>REC</div></div>
+ <div class="abs mono" style="left:0;width:1080px;text-align:center;top:760px;font:700 40px SpaceMono;color:#fff;letter-spacing:.06em">MORE FIREPOWER THAN ANY</div>
+ <div class="shout w" style="left:0;width:1080px;text-align:center;top:830px;font-size:196px">BOARDROOM.</div>
+ <img class="slash" src="../brand/slash.svg" style="left:-120px;top:880px;width:1320px;height:200px;transform:rotate(-11deg)">
+</section>
+
+<!-- 3 PICKUP → APP -->
+<section class="frame" id="s3">
+ <img class="bimg" src="../reference/b3_pickup_app.png"><div class="scrimT"></div>
+ <div class="hud wh"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i><div class="rec"><i></i>REC</div></div>
+ <div class="shout w" style="left:80px;top:150px;font-size:300px">LOOT</div>
+ <img class="slash" src="../brand/slash.svg" style="left:20px;top:250px;width:760px;height:150px;transform:rotate(-16deg)">
+ <div class="abs mono" style="left:90px;top:480px;font:700 34px SpaceMono;color:#fff">PUSH THROUGH THE SCREEN →</div>
+</section>
+
+<!-- 4 PICK A MISSION -->
+<section class="frame grid" id="s4">
+ <div class="hud"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i><div class="rec"><i></i>REC</div><div class="mark">LOOT</div></div>
+ <div class="num" style="left:90px;top:200px"><b>1</b><span>PICK A<br>MISSION</span></div>
+ <div class="stage"><div class="phone" style="left:440px;top:600px;transform:rotateY(-16deg) rotateZ(3deg)"><div class="scr"><img src="../reference/screens/mission.png"></div><div class="island"></div></div></div>
+ <img class="pop" src="../assets/pops/reward.png" style="left:70px;top:1100px;width:880px;border-radius:52px;transform:rotate(-5deg)">
+ <div class="abs mono" style="left:110px;top:1030px;font:700 28px SpaceMono;color:var(--slate)">GUARANTEED_REWARD ↓</div>
+</section>
+
+<!-- 5 FOLLOW THE BRIEF -->
+<section class="frame grid" id="s5">
+ <div class="hud"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i><div class="rec"><i></i>REC</div><div class="mark">LOOT</div></div>
+ <div class="num" style="left:90px;top:200px"><b>2</b><span>FOLLOW THE<br>BRIEF</span></div>
+ <div class="stage"><div class="phone" style="left:540px;top:600px;transform:rotateY(-16deg) rotateZ(2deg)"><div class="scr"><img src="../reference/screens/brief-hooks.png"></div><div class="island"></div></div></div>
+ <img class="pop" src="../assets/pops/scene.png" style="left:110px;top:1240px;width:760px;border-radius:30px;transform:rotate(4deg)">
+ <img class="pop" src="../assets/pops/hook.png" style="left:50px;top:960px;width:840px;border-radius:30px;transform:rotate(-4deg)">
+ <div class="tap" style="left:790px;top:1000px"></div>
+</section>
+
+<!-- 6 KITCHEN -->
+<section class="frame" id="s6">
+ <img class="bimg" src="../reference/b4_kitchen.png"><div class="scrim"></div>
+ <div class="hud wh"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i><div class="rec"><i></i>REC 00:12</div></div>
+ <div class="abs mono" style="left:96px;top:96px;font:700 28px SpaceMono;color:#fff">1080p · 30fps · TAKE_01</div>
+ <div class="shout w" style="left:84px;top:1420px;font-size:150px">FILM IT ON<br><span class="mintbox">YOUR PHONE.</span></div>
+</section>
+
+<!-- 7 DROP THE LOOT -->
+<section class="frame grid" id="s7">
+ <div class="hud"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i><div class="rec"><i></i>REC</div><div class="mark">LOOT</div></div>
+ <div class="num" style="left:90px;top:200px"><b>3</b><span>DROP THE<br>LOOT</span></div>
+ <div class="stage"><div class="phone" style="left:440px;top:600px;transform:rotateY(-15deg) rotateZ(2deg)"><div class="scr"><img src="../reference/screens/console-ready.png"></div><div class="island"></div></div></div>
+ <img class="pop" src="../assets/pops/transmit.png" style="left:80px;top:1150px;width:840px;border-radius:44px;transform:rotate(-3deg)">
+ <div class="tap" style="left:640px;top:1235px"></div>
+ <img class="pop" src="../assets/pops/track.png" style="left:60px;top:1440px;width:800px;border-radius:40px;transform:rotate(2deg)">
+</section>
+
+<!-- 8 RICKSHAW + TOASTS -->
+<section class="frame" id="s8">
+ <img class="bimg" src="../reference/b5_rickshaw.png">
+ <div class="hud wh"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div>
+ <div class="toast" style="top:200px"><div class="ic"></div><div class="t"><div class="a"><span>LOOT</span><span>now</span></div><div class="m">Video approved ✓</div></div></div>
+ <div class="toast" style="top:410px"><div class="ic"></div><div class="t"><div class="a"><span>LOOT</span><span>now</span></div><div class="m">Bag Secured. +₹4,500</div></div></div>
+</section>
+
+<!-- 9 STASH -->
+<section class="frame grid" id="s9">
+ <div class="abs" style="left:-100px;top:900px;width:1300px;height:1300px;background:var(--mint);transform:rotate(-8deg)"></div>
+ <div class="hud"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i><div class="rec"><i></i>REC</div><div class="mark">LOOT</div></div>
+ <div class="shout" style="left:90px;top:200px;font-size:190px">STRAIGHT<br>TO UPI.</div>
+ <div class="stage"><div class="phone" style="left:480px;top:760px;transform:rotateY(-14deg) rotateZ(4deg)"><div class="scr"><img src="../reference/screens/stash.png"></div><div class="island"></div></div></div>
+ <img class="pop" src="../assets/pops/balance.png" style="left:90px;top:900px;width:700px;border-radius:56px;transform:rotate(3deg)">
+ <img class="pop" src="../assets/pops/upi.png" style="left:110px;top:1390px;width:800px;border-radius:36px;transform:rotate(-2deg);box-shadow:0 0 0 8px var(--ink),0 40px 80px rgba(17,17,30,.25)">
+</section>
+
+<!-- 10 ROOFTOP -->
+<section class="frame" id="s10">
+ <img class="bimg" src="../reference/b6_rooftop.png"><div class="scrim"></div>
+ <div class="hud wh"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i><div class="rec"><i></i>REC</div></div>
+ <div class="shout w" style="left:84px;top:1420px;font-size:170px">NO BOSS.<br><span class="mintbox">NO SCHEDULE.</span></div>
+</section>
+
+<!-- 11 END -->
+<section class="frame grid" id="s11">
+ <div class="hud"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i><div class="rec"><i></i>REC</div></div>
+ <div class="bracket" style="--t:96px;left:100px;top:420px;width:470px;height:560px"></div>
+ <div class="shout" style="left:236px;top:356px;font-size:372px;line-height:1">LOOT</div>
+  <div class="shout" style="left:0;width:1080px;text-align:center;top:1010px;font-size:140px">SECURE THE BAG.</div>
+ <img class="abs" src="../brand/bag.svg" style="left:460px;top:1200px;width:160px">
+ <div class="abs" style="left:0;width:1080px;text-align:center;top:1430px"><span style="display:inline-block;font:900 46px Inter;color:var(--mint);background:var(--ink);border-radius:999px;padding:24px 56px">DOWNLOAD LOOT →</span></div>
+ <div class="abs mono" style="left:0;width:1080px;text-align:center;top:1590px;font-size:32px;color:var(--slate)">The Anti-Agency Marketplace.</div>
+</section>
+</body></html>
