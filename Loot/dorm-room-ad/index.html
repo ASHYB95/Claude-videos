@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>LOOT — A Dorm Room. A Phone.</title>
+<script src="vendor/gsap.min.js"></script>
+<style>
+@font-face{font-family:Anton;src:url(fonts/anton-latin-400-normal.woff2);font-display:block}
+@font-face{font-family:Anton;src:url(fonts/anton-latin-ext-400-normal.woff2);unicode-range:U+0100-02AF,U+20A0-20C0;font-display:block}
+@font-face{font-family:SpaceMono;font-weight:400;src:url(fonts/space-mono-latin-400-normal.woff2);font-display:block}
+@font-face{font-family:SpaceMono;font-weight:700;src:url(fonts/space-mono-latin-700-normal.woff2);font-display:block}
+@font-face{font-family:Inter;font-weight:700;src:url(fonts/inter-latin-700-normal.woff2);font-display:block}
+@font-face{font-family:Inter;font-weight:700;src:url(fonts/inter-latin-ext-700-normal.woff2);unicode-range:U+20A0-20C0;font-display:block}
+@font-face{font-family:Inter;font-weight:900;src:url(fonts/inter-latin-900-normal.woff2);font-display:block}
+@font-face{font-family:Inter;font-weight:900;src:url(fonts/inter-latin-ext-900-normal.woff2);unicode-range:U+20A0-20C0;font-display:block}
+:root{--mint:#98FF98;--slate:#7B7D9E;--paper:#F5F5F5;--ink:#111111}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--paper)}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--paper);font-family:Inter,sans-serif;color:var(--ink)}
+.clip{position:absolute;inset:0}
+.abs{position:absolute}
+#bg{position:absolute;inset:0;background-color:var(--paper);background-image:radial-gradient(rgba(123,125,158,.22) 2px,transparent 2.2px);background-size:54px 54px;background-position:27px 27px}
+#mintBand{position:absolute;left:-160px;top:880px;width:1400px;height:1500px;background:var(--mint)}
+video.clip{width:1080px;height:1920px;object-fit:cover}
+.shout{position:absolute;font-family:Anton;text-transform:uppercase;line-height:1.02;color:var(--ink);letter-spacing:.005em;white-space:nowrap}
+.w{color:#fff;text-shadow:0 8px 40px rgba(0,0,0,.35)}
+.ln{display:block;overflow:hidden;padding:0 .1em;margin:0 -.1em}
+.li{display:inline-block}
+.mb{background:var(--mint);color:var(--ink);padding:.01em .07em 0;margin-left:-.07em;line-height:1.04;text-shadow:none}
+.scrim{position:absolute;left:0;right:0;bottom:0;height:900px;background:linear-gradient(180deg,rgba(17,17,17,0),rgba(17,17,17,.62))}
+.scrimT{position:absolute;left:0;right:0;top:0;height:700px;background:linear-gradient(0deg,rgba(17,17,17,0),rgba(17,17,17,.5))}
+.callout{position:absolute;font:700 28px SpaceMono;color:var(--slate);letter-spacing:.03em;white-space:nowrap}
+/* phone */
+#stage{position:absolute;inset:0;perspective:2600px;perspective-origin:50% 45%}
+#rig{position:absolute;left:540px;top:960px;width:0;height:0;transform-style:preserve-3d}
+#phone{position:absolute;left:-300px;top:-631px;width:600px;height:1263px;border-radius:94px;background:linear-gradient(145deg,#3a3a3e,#151517 40%,#2a2a2d);box-shadow:inset 0 0 0 3px #4a4a4f,inset 0 0 0 7px #0c0c0d,0 60px 120px rgba(17,17,30,.28),0 18px 40px rgba(17,17,30,.18)}
+#scr{position:absolute;left:16px;top:16px;width:568px;height:1231px;border-radius:78px;overflow:hidden;background:var(--paper)}
+.sv{position:absolute;left:0;top:0;width:568px;height:1231px;overflow:hidden;background:var(--paper)}
+.sv img{display:block;width:568px}
+#island{position:absolute;left:200px;top:18px;width:168px;height:48px;border-radius:30px;background:#000;z-index:80}
+#glare{position:absolute;inset:0;z-index:79;background:linear-gradient(115deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,0) 32%)}
+#tap{position:absolute;left:0;top:0;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:rgba(17,17,17,.22);border:4px solid #fff;z-index:90}
+#ring{position:absolute;left:0;top:0;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;border:5px solid var(--mint);z-index:89}
+.pop{position:absolute;display:block;box-shadow:0 50px 90px rgba(17,17,30,.25),0 14px 30px rgba(17,17,30,.16)}
+.ptap{position:absolute;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;border:6px solid var(--ink);background:rgba(152,255,152,.55)}
+.num{position:absolute;display:flex;align-items:center;gap:26px}
+.num b{width:130px;height:130px;border-radius:50%;background:var(--mint);border:6px solid var(--ink);display:flex;align-items:center;justify-content:center;font:400 86px Anton;color:var(--ink);flex:none}
+.num .tx{font:400 150px/1.02 Anton;text-transform:uppercase;color:var(--ink);white-space:nowrap}
+/* toasts */
+.toast{position:absolute;left:70px;width:940px;border-radius:44px;background:rgba(250,250,250,.94);box-shadow:0 30px 70px rgba(0,0,0,.28);padding:28px 34px;display:flex;gap:26px;align-items:center}
+.toast .ic{width:104px;height:104px;border-radius:26px;background:var(--ink);position:relative;flex:none}
+.toast .ic i{position:absolute;background:var(--mint)}
+.toast .t{flex:1}
+.toast .a{display:flex;justify-content:space-between;font:700 28px Inter;color:#6b6b74;letter-spacing:.06em}
+.toast .m{font:900 46px Inter;color:var(--ink);margin-top:4px;letter-spacing:-.01em;white-space:nowrap}
+/* HUD */
+#hud .c{position:absolute;width:66px;height:66px;border:0 solid #fff}
+#hud .tl{left:46px;top:46px;border-left-width:5px;border-top-width:5px}
+#hud .tr{right:46px;top:46px;border-right-width:5px;border-top-width:5px}
+#hud .bl{left:46px;bottom:46px;border-left-width:5px;border-bottom-width:5px}
+#hud .br{right:46px;bottom:46px;border-right-width:5px;border-bottom-width:5px}
+#hud .rec{position:absolute;right:96px;top:96px;font:700 28px SpaceMono;color:#fff;display:flex;align-items:center;gap:12px}
+#recDot{width:20px;height:20px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px var(--ink)}
+#hud .mark{position:absolute;right:96px;bottom:150px;font:400 52px Anton;color:#fff;line-height:1}
+#tc{position:absolute;left:96px;top:96px;font:700 28px SpaceMono;color:#fff}
+.slash{position:absolute;display:block}
+.wipe{position:absolute;display:block}
+.bracket i{position:absolute;background:var(--ink)}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="25" data-width="1080" data-height="1920" data-motion-blur="on" data-motion-blur-shutter="180">
+
+  <!-- ===== brand stage + phone (app scenes) ===== -->
+  <div id="bgL" class="clip" data-start="0" data-duration="25" data-track-index="0">
+    <div id="bg"></div>
+    <div id="mintBand"></div>
+  </div>
+  <div id="stageWrap" class="clip" data-start="6.3" data-duration="12.4" data-track-index="1">
+    <div id="stage">
+      <div id="rig">
+        <div id="phone">
+          <div id="scr" data-layout-ignore>
+            <div class="sv" id="v_loot"><img src="reference/screens/loot.png" alt=""></div>
+            <div class="sv" id="v_mission"><img src="reference/screens/mission.png" alt=""></div>
+            <div class="sv" id="v_hooks"><img src="reference/screens/brief-hooks.png" alt=""></div>
+            <div class="sv" id="v_cready"><img src="reference/screens/console-ready.png" alt=""></div>
+            <div class="sv" id="v_stash"><img src="reference/screens/stash.png" alt=""></div>
+            <div id="glare"></div><div id="island"></div><div id="ring"></div><div id="tap"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="ovl" class="clip" data-start="6.3" data-duration="12.4" data-track-index="2">
+    <div class="num" id="n1" style="left:90px;top:200px"><b>1</b><div class="tx"><span class="ln"><span class="li">PICK A</span></span><span class="ln"><span class="li">MISSION</span></span></div></div>
+    <div class="callout" id="cb1" style="left:110px;top:1030px">GUARANTEED_REWARD ↓</div>
+    <img class="pop" id="pReward" src="assets/pops/reward.png" alt="" style="left:70px;top:1100px;width:880px;border-radius:52px" data-layout-allow-overlap>
+    <div class="num" id="n2" style="left:90px;top:200px"><b>2</b><div class="tx"><span class="ln"><span class="li">FOLLOW THE</span></span><span class="ln"><span class="li">BRIEF</span></span></div></div>
+    <img class="pop" id="pScene" src="assets/pops/scene.png" alt="" style="left:110px;top:1240px;width:760px;border-radius:30px" data-layout-allow-overlap>
+    <img class="pop" id="pHook" src="assets/pops/hook.png" alt="" style="left:50px;top:960px;width:840px;border-radius:30px" data-layout-allow-overlap>
+    <div class="ptap" id="pt1" style="left:790px;top:1000px"></div>
+    <div class="num" id="n3" style="left:90px;top:200px"><b>3</b><div class="tx"><span class="ln"><span class="li">DROP THE</span></span><span class="ln"><span class="li">LOOT</span></span></div></div>
+    <img class="pop" id="pTransmit" src="assets/pops/transmit.png" alt="" style="left:80px;top:1150px;width:840px;border-radius:44px" data-layout-allow-overlap>
+    <div class="ptap" id="pt3" style="left:640px;top:1235px"></div>
+    <img class="pop" id="pTrack" src="assets/pops/track.png" alt="" style="left:60px;top:1440px;width:800px;border-radius:40px" data-layout-allow-overlap>
+    <div class="shout" id="h9" style="left:90px;top:200px;font-size:190px"><span class="ln"><span class="li">STRAIGHT</span></span><span class="ln"><span class="li">TO UPI.</span></span></div>
+    <img class="pop" id="pBalance" src="assets/pops/balance.png" alt="" style="left:90px;top:900px;width:700px;border-radius:56px" data-layout-allow-overlap>
+    <img class="pop" id="pUpi" src="assets/pops/upi.png" alt="" style="left:110px;top:1390px;width:800px;border-radius:36px;box-shadow:0 0 0 8px var(--ink),0 40px 80px rgba(17,17,30,.25)" data-layout-allow-overlap>
+  </div>
+
+  <!-- ===== B-roll (MAGI-2) ===== -->
+  <video id="vA" class="clip" src="broll/b1.mp4" muted data-start="0" data-duration="2.25" data-media-start="0.2" data-track-index="3"></video>
+  <video id="vB" class="clip" src="broll/b2.mp4" muted data-start="2.25" data-duration="2.2" data-media-start="0.4" data-track-index="4"></video>
+  <video id="vC" class="clip" src="broll/b3_comp.mp4" muted data-start="4.45" data-duration="2.55" data-media-start="0" data-track-index="5"></video>
+  <video id="vD" class="clip" src="broll/b4.mp4" muted data-start="11.15" data-duration="1.4" data-media-start="0.6" data-track-index="6"></video>
+  <video id="vE" class="clip" src="broll/b5.mp4" muted data-start="14.2" data-duration="2.3" data-media-start="1.8" data-track-index="7"></video>
+  <video id="vF" class="clip" src="broll/b6.mp4" muted data-start="18.6" data-duration="2.45" data-media-start="0.5" data-track-index="8"></video>
+
+  <!-- ===== type over B-roll ===== -->
+  <div id="typeB" class="clip" data-start="0" data-duration="21.1" data-track-index="9">
+    <div class="scrim" id="scrim1"></div>
+    <div class="shout w" id="t1" style="left:84px;top:1290px;font-size:170px"><span class="ln"><span class="li">A DORM ROOM.</span></span><span class="ln"><span class="li mb">A PHONE.</span></span></div>
+    <div class="abs" id="t2a" style="left:0;width:1080px;text-align:center;top:760px;font:700 40px SpaceMono;color:#fff;letter-spacing:.06em;text-shadow:0 4px 20px rgba(0,0,0,.5)">MORE FIREPOWER THAN ANY</div>
+    <div class="shout w" id="t2" style="left:0;width:1080px;text-align:center;top:830px;font-size:196px">BOARDROOM.</div>
+    <img class="slash" id="sl2" src="brand/slash.svg" alt="" style="left:-120px;top:880px;width:1320px;height:200px" data-layout-allow-overlap>
+    <div class="scrimT" id="scrim3"></div>
+    <div class="shout w" id="t3" style="left:80px;top:150px;font-size:300px">LOOT</div>
+    <img class="slash" id="sl3" src="brand/slash.svg" alt="" style="left:20px;top:250px;width:760px;height:150px" data-layout-allow-overlap>
+    <div class="scrim" id="scrim6"></div>
+    <div class="shout w" id="t6" style="left:84px;top:1420px;font-size:150px"><span class="ln"><span class="li">FILM IT ON</span></span><span class="ln"><span class="li mb">YOUR PHONE.</span></span></div>
+    <div class="toast" id="toast1" style="top:200px"><div class="ic"><i style="left:26px;top:22px;width:18px;height:60px"></i><i style="left:26px;top:64px;width:54px;height:18px"></i></div><div class="t"><div class="a"><span>LOOT</span><span>now</span></div><div class="m">Video approved ✓</div></div></div>
+    <div class="toast" id="toast2" style="top:410px"><div class="ic"><i style="left:26px;top:22px;width:18px;height:60px"></i><i style="left:26px;top:64px;width:54px;height:18px"></i></div><div class="t"><div class="a"><span>LOOT</span><span>now</span></div><div class="m">Bag Secured. +₹4,500</div></div></div>
+    <div class="scrim" id="scrim10"></div>
+    <div class="shout w" id="t10" style="left:84px;top:1420px;font-size:170px"><span class="ln"><span class="li">NO BOSS.</span></span><span class="ln"><span class="li mb">NO SCHEDULE.</span></span></div>
+  </div>
+
+  <!-- ===== end card ===== -->
+  <div id="end" class="clip" data-start="20.8" data-duration="4.2" data-track-index="10">
+    <div class="bracket" style="position:absolute;left:100px;top:420px;width:470px;height:560px"><i id="brkV" style="left:0;top:0;width:96px;height:560px"></i><i id="brkH" style="left:0;top:464px;width:470px;height:96px"></i></div>
+    <div class="shout" id="eLoot" style="left:236px;top:356px;font-size:372px;line-height:1">LOOT</div>
+    <div class="shout" id="eSec" style="left:0;width:1080px;text-align:center;top:1010px;font-size:140px"><span class="ln"><span class="li">SECURE THE BAG.</span></span></div>
+    <img class="abs" id="eBag" src="brand/bag.svg" alt="" style="left:460px;top:1200px;width:160px">
+    <div class="abs" id="eBtn" style="left:0;width:1080px;text-align:center;top:1430px"><span style="display:inline-block;font:900 46px Inter;color:var(--mint);background:var(--ink);border-radius:999px;padding:24px 56px">DOWNLOAD LOOT →</span></div>
+    <div class="abs" id="eTag" style="left:0;width:1080px;text-align:center;top:1590px;font:400 32px SpaceMono;color:var(--slate)">The Anti-Agency Marketplace.</div>
+  </div>
+
+  <!-- ===== wipes + HUD ===== -->
+  <div id="wipes" class="clip" data-start="0" data-duration="25" data-track-index="11">
+    <img class="wipe" id="wM" src="brand/tear_mint.svg" alt="" style="left:-310px;top:-440px;width:1700px;height:2800px" data-layout-allow-overlap>
+    <div class="wipe" id="wK" style="left:-310px;top:-440px;width:1700px;height:2800px;background:var(--ink)"></div>
+  </div>
+  <div id="hud" class="clip" data-start="0" data-duration="25" data-track-index="12">
+    <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+    <div id="tc">1080p · 30fps · TAKE_01</div>
+    <div class="rec" id="rec"><i id="recDot"></i><span>REC</span></div>
+    <div class="mark" id="mark">LOOT</div>
+  </div>
+
+  <audio id="mix" src="audio/mix.wav" data-start="0" data-duration="25" data-track-index="13"></audio>
+</div>
+
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const K = 568 / 1179;
+const tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
+const line = (sel, i, t, d = 0.5) => tl.set(sel, { autoAlpha: 1 }, t).fromTo($$(sel + ' .li')[i], { yPercent: 115 }, { yPercent: 0, duration: d, ease: 'expo.out', immediateRender: false }, t);
+const out = (sel, t, d = 0.25) => tl.to(sel, { autoAlpha: 0, duration: d, ease: 'power2.in' }, t);
+const pop = (sel, t, rot = 0, fx = 0, fy = 60) => tl.fromTo(sel, { autoAlpha: 0, scale: 0.55, x: fx, y: fy, rotation: rot * 3, rotationX: 30, transformPerspective: 1600, filter: 'blur(6px)' },
+  { autoAlpha: 1, scale: 1, x: 0, y: 0, rotation: rot, rotationX: 0, filter: 'blur(0px)', duration: 0.5, ease: 'back.out(1.6)', immediateRender: false }, t);
+const showV = (id, t, how = 'slide', d = 0.34) => {
+  if (how === 'slide') tl.fromTo('#v_' + id, { autoAlpha: 1, xPercent: 100 }, { autoAlpha: 1, xPercent: 0, duration: d, ease: 'power3.inOut', immediateRender: false }, t);
+  else if (how === 'up') tl.fromTo('#v_' + id, { autoAlpha: 1, yPercent: 100 }, { autoAlpha: 1, yPercent: 0, duration: d, ease: 'power3.inOut', immediateRender: false }, t);
+  else tl.set('#v_' + id, { autoAlpha: 1 }, t);
+};
+const tap = (x, y, t) => {
+  tl.set(['#tap', '#ring'], { x: x * K, y: y * K }, t - 0.2);
+  tl.fromTo('#tap', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 1, scale: 1, duration: 0.16, immediateRender: false }, t - 0.2)
+    .to('#tap', { scale: 0.78, duration: 0.08, ease: 'power2.in' }, t - 0.04)
+    .to('#tap', { scale: 1, autoAlpha: 0, duration: 0.22 }, t + 0.06)
+    .fromTo('#ring', { autoAlpha: 0.95, scale: 0.6 }, { autoAlpha: 0, scale: 2.4, duration: 0.45, ease: 'expo.out', immediateRender: false }, t);
+};
+const ptap = (sel, t) => tl.fromTo(sel, { autoAlpha: 0, scale: 1.5 }, { autoAlpha: 1, scale: 1, duration: 0.16, immediateRender: false }, t - 0.16)
+  .to(sel, { scale: 0.82, duration: 0.08, ease: 'power2.in' }, t).to(sel, { autoAlpha: 0, scale: 1.6, duration: 0.3, ease: 'expo.out' }, t + 0.1);
+const rig = (t, d, p, ease = 'expo.inOut') => tl.to('#rig', Object.assign({ duration: d, ease }, p), t);
+const wipe = (sel, t, d = 0.7) => tl.fromTo(sel, { x: -2300, autoAlpha: 1 }, { x: 2300, autoAlpha: 1, duration: d, ease: 'power2.inOut', immediateRender: false }, t - d / 2);
+const whip = (outSel, inSel, t, dir = 1) => tl.to(outSel, { x: -1080 * dir, duration: 0.2, ease: 'power3.in' }, t - 0.2).fromTo(inSel, { x: 1080 * dir }, { x: 0, duration: 0.22, ease: 'power3.out', immediateRender: false }, t);
+const slashGrow = (sel, t, d = 0.24) => tl.fromTo(sel, { clipPath: 'inset(0% 100% 0% 0%)', autoAlpha: 1 }, { clipPath: 'inset(0% 0% 0% 0%)', autoAlpha: 1, duration: d, immediateRender: false }, t);
+// HUD colour: white over footage, slate/ink over the brand stage
+const hud = (t, light) => tl.set('#hud .c', { borderColor: light ? '#ffffff' : '#7B7D9E' }, t).set(['#rec', '#mark'], { color: light ? '#ffffff' : '#111111' }, t).set('#tc', { autoAlpha: light ? 1 : 0 }, t).set('#mark', { autoAlpha: light ? 0 : 1 }, t);
+
+/* initial state */
+gsap.set('.sv', { autoAlpha: 0 });
+gsap.set(['#tap', '#ring'], { autoAlpha: 0 });
+gsap.set('#ovl > *, #typeB > *', { autoAlpha: 0 });
+gsap.set('.li', { yPercent: 115 });
+gsap.set(['#wM', '#wK'], { x: -2300, rotation: 14 });
+gsap.set('#sl2', { rotation: -11 }); gsap.set('#sl3', { rotation: -16 });
+gsap.set('#rig', { x: -8, y: 238, scale: 2.07, rotationX: 0, rotationY: 0, rotationZ: 0 });
+gsap.set('#vC', { transformOrigin: '49.4% 62.2%' });
+gsap.set('#mintBand', { y: 1400, rotation: -8 });
+gsap.set('#brkV', { scaleY: 0, transformOrigin: '50% 100%' }); gsap.set('#brkH', { scaleX: 0, transformOrigin: '0% 50%' });
+gsap.set(['#eLoot', '#eBag', '#eBtn', '#eTag', '#eSec'], { autoAlpha: 0 });
+for (let k = 0; k < 50; k++) tl.set('#recDot', { autoAlpha: k % 2 ? 0.25 : 1 }, 0.5 + k * 0.5);
+
+/* 1 · DORM (0–2.25) · VO s1 @0.25 */
+hud(0, true);
+tl.fromTo('#vA', { scale: 1.14 }, { scale: 1.03, duration: 2.25, ease: 'power1.out' }, 0);
+tl.set('#scrim1', { autoAlpha: 1 }, 0);
+line('#t1', 0, 0.28); line('#t1', 1, 1.32, 0.42);
+tl.to(['#t1', '#scrim1'], { autoAlpha: 0, duration: 0.15 }, 2.05);
+
+/* 2 · BOARDROOM (2.25–4.45) */
+whip('#vA', '#vB', 2.25);
+tl.fromTo('#vB', { scale: 1.0, filter: 'saturate(.45) brightness(.8)' }, { scale: 1.1, filter: 'saturate(.45) brightness(.8)', duration: 2.2, ease: 'none', immediateRender: false }, 2.25);
+tl.fromTo('#t2a', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.3, immediateRender: false }, 2.4);
+tl.fromTo('#t2', { autoAlpha: 0, scale: 1.3 }, { autoAlpha: 1, scale: 1, duration: 0.28, ease: 'power4.out', immediateRender: false }, 3.5);
+slashGrow('#sl2', 3.72);
+tl.fromTo(['#t2', '#vB'], { x: 0 }, { keyframes: [{ x: -10, duration: 0.04 }, { x: 8, duration: 0.04 }, { x: 0, duration: 0.05 }], immediateRender: false }, 3.75);
+out(['#t2a', '#t2', '#sl2'], 4.3, 0.12);
+
+/* 3 · PICKUP → APP (4.45–7.0) · VO s2 @4.55 */
+wipe('#wM', 4.45, 0.6);
+tl.fromTo('#vC', { scale: 1.0 }, { scale: 1.08, duration: 1.9, ease: 'power1.inOut', immediateRender: false }, 4.45);
+tl.set('#scrim3', { autoAlpha: 1 }, 4.45);
+tl.fromTo('#t3', { autoAlpha: 0, scale: 1.3 }, { autoAlpha: 1, scale: 1, duration: 0.3, ease: 'power4.out', immediateRender: false }, 4.95);
+slashGrow('#sl3', 5.15);
+out(['#t3', '#sl3', '#scrim3'], 6.15, 0.2);
+// push through the screen: zoom the footage into the phone screen, land on the 3D phone
+tl.to('#vC', { scale: 3.4, duration: 0.65, ease: 'expo.in' }, 6.35);
+showV('loot', 6.3, 'cut');
+hud(6.95, false);
+rig(6.95, 0.9, { x: 200, y: 271, scale: 1, rotationY: -16, rotationZ: 3 }, 'expo.out');
+
+/* 4 · ① PICK A MISSION (7.0–9.55) · VO s3A @7.8 */
+tl.set('#n1', { autoAlpha: 1 }, 7.3);
+tl.fromTo('#n1 b', { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: 0.4, ease: 'back.out(2)', immediateRender: false }, 7.3);
+line('#n1', 0, 7.4); line('#n1', 1, 7.52);
+tap(590, 1960, 8.2);
+showV('mission', 8.32);
+tl.fromTo('#cb1', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.25, immediateRender: false }, 8.65);
+pop('#pReward', 8.75, -5, 160, -200);
+out(['#n1', '#cb1', '#pReward'], 9.45, 0.18);
+
+/* 5 · ② FOLLOW THE BRIEF (9.55–11.15) · VO s3B @9.65 */
+rig(9.4, 0.5, { x: 300, y: 271, rotationY: -16, rotationZ: 2 });
+showV('hooks', 9.5, 'up', 0.4);
+tl.set('#n2', { autoAlpha: 1 }, 9.6);
+tl.fromTo('#n2 b', { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: 0.4, ease: 'back.out(2)', immediateRender: false }, 9.6);
+line('#n2', 0, 9.68); line('#n2', 1, 9.8);
+tap(920, 593, 10.1);
+pop('#pHook', 10.2, -4, 350, -250);
+ptap('#pt1', 10.55);
+pop('#pScene', 10.5, 4, 350, -250);
+
+/* 6 · KITCHEN (11.15–12.55) · VO s3C @11.25 */
+whip('#ovl', '#vD', 11.15);
+hud(11.15, true);
+tl.fromTo('#vD', { scale: 1.08 }, { scale: 1.0, duration: 1.4, ease: 'power1.out', immediateRender: false }, 11.15);
+tl.set('#scrim6', { autoAlpha: 1 }, 11.15);
+line('#t6', 0, 11.28); line('#t6', 1, 11.6, 0.42);
+tl.set(['#n2', '#pHook', '#pScene'], { autoAlpha: 0 }, 11.2).set('#ovl', { x: 0 }, 11.2);
+
+/* 7 · ③ DROP THE LOOT (12.55–14.2) · VO s3D @12.55 */
+wipe('#wM', 12.55, 0.6);
+tl.set(['#t6', '#scrim6'], { autoAlpha: 0 }, 12.55);
+hud(12.55, false);
+showV('cready', 12.55, 'cut');
+tl.set('#rig', { x: 200, y: 271, rotationY: -15, rotationZ: 2, scale: 1 }, 12.55);
+tl.set('#n3', { autoAlpha: 1 }, 12.6);
+tl.fromTo('#n3 b', { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: 0.4, ease: 'back.out(2)', immediateRender: false }, 12.6);
+line('#n3', 0, 12.66); line('#n3', 1, 12.78);
+pop('#pTransmit', 12.95, -3, 250, -300);
+tap(590, 850, 13.4); ptap('#pt3', 13.42);
+pop('#pTrack', 13.6, 2, 250, -200);
+
+/* 8 · RICKSHAW + TOASTS (14.2–16.5) · VO s4 @14.3 */
+whip('#ovl', '#vE', 14.2);
+hud(14.2, true);
+tl.fromTo('#vE', { scale: 1.06 }, { scale: 1.0, duration: 2.3, ease: 'power1.out', immediateRender: false }, 14.2);
+tl.fromTo('#toast1', { autoAlpha: 0, y: -180 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: 'back.out(1.6)', immediateRender: false }, 14.35);
+tl.fromTo('#toast2', { autoAlpha: 0, y: -180 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: 'back.out(1.6)', immediateRender: false }, 15.38);
+tl.fromTo('#toast2', { scale: 1 }, { scale: 1.04, duration: 0.12, yoyo: true, repeat: 1, immediateRender: false }, 15.85);
+tl.set(['#n3', '#pTransmit', '#pTrack'], { autoAlpha: 0 }, 14.25).set('#ovl', { x: 0 }, 14.25);
+
+/* 9 · STASH (16.5–18.6) · VO s4 cont. */
+tl.fromTo('#wK', { x: -2300, autoAlpha: 1 }, { x: 2300, autoAlpha: 1, duration: 0.7, ease: 'power2.inOut', immediateRender: false }, 16.12);
+wipe('#wM', 16.5, 0.7);
+tl.set(['#toast1', '#toast2'], { autoAlpha: 0 }, 16.5);
+hud(16.5, false);
+showV('stash', 16.5, 'cut');
+tl.set('#rig', { x: 240, y: 431, rotationY: -14, rotationZ: 4, scale: 1 }, 16.5);
+tl.to('#mintBand', { y: 0, duration: 0.6, ease: 'expo.out' }, 16.5);
+line('#h9', 0, 16.6); line('#h9', 1, 16.75);
+pop('#pBalance', 16.85, 3, 300, 0);
+pop('#pUpi', 17.45, -2, 300, 100);
+
+/* 10 · ROOFTOP (18.6–21.05) · VO s5a @18.75 */
+whip('#ovl', '#vF', 18.6);
+hud(18.6, true);
+tl.fromTo('#vF', { scale: 1.1 }, { scale: 1.0, duration: 2.45, ease: 'power1.out', immediateRender: false }, 18.6);
+tl.set('#scrim10', { autoAlpha: 1 }, 18.6);
+line('#t10', 0, 18.75); line('#t10', 1, 19.66, 0.42);
+
+/* 11 · END CARD (20.8–25) · VO s5b @21.1 */
+wipe('#wM', 20.95, 0.7);
+hud(20.95, false);
+tl.set(['#t10', '#scrim10', '#mintBand'], { autoAlpha: 0 }, 20.95);
+tl.set('#tc', { autoAlpha: 0 }, 20.95);
+tl.to('#brkV', { scaleY: 1, duration: 0.28 }, 21.0);
+tl.to('#brkH', { scaleX: 1, duration: 0.28 }, 21.18);
+tl.fromTo('#eLoot', { autoAlpha: 0, scale: 1.3 }, { autoAlpha: 1, scale: 1, duration: 0.3, ease: 'power4.out', immediateRender: false }, 21.08);
+line('#eSec', 0, 21.78);
+tl.fromTo('#eBag', { autoAlpha: 0, y: -160, rotation: -20 }, { autoAlpha: 1, y: 0, rotation: 0, duration: 0.7, ease: 'bounce.out', immediateRender: false }, 22.2);
+tl.fromTo('#eBtn', { autoAlpha: 0, scale: 0.7 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'back.out(2.4)', immediateRender: false }, 22.6);
+tl.fromTo('#eTag', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.4, immediateRender: false }, 22.95);
+tl.to('#eBtn', { scale: 1.05, duration: 0.25, yoyo: true, repeat: 1, ease: 'power1.inOut' }, 23.8);
+tl.set({}, {}, 25);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['main'] = tl;
+</script>
+</body>
+</html>

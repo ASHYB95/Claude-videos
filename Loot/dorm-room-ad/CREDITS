@@ -1,0 +1,11 @@
+LOOT — "A Dorm Room. A Phone." · B-roll ad (9:16, 25 s)
+
+B-roll: Higgsfield MAGI-2 (Sand AI), 6 clips, 9:16 1080p, animated from key frames.
+  Key frames: GPT Image 2.6 from one fictional creator made with Higgsfield Soul 2.0 (reference/creator.png).
+  All people are AI-generated and fictional; no real brands, logos or readable text.
+  Shot 3: the real LOOT marketplace screen is tracked onto her phone (tools/screen_replace.py, OpenCV).
+App screens: the LOOT creator app's own screenshots, demo data only (Loot/assets/creator-app).
+Voiceover: Higgsfield Text to Speech V2 (ElevenLabs engine), preset voice "Skye", 1.05×.
+Music: original synthesis (audio/score.py), 140 BPM, F minor. SFX: synthesised + generic UI sounds reused in this repo.
+Fonts: Anton, Space Mono, Inter (SIL OFL). Brand: LOOT guidelines (Loot/brand).
+Animation: HyperFrames + GSAP.
