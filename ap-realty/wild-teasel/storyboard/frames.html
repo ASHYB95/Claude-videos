@@ -1,0 +1,63 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Poppins;src:url(../fonts/poppins-latin-300-normal.woff2) format('woff2');font-weight:300}
+@font-face{font-family:Poppins;src:url(../fonts/poppins-latin-400-normal.woff2) format('woff2');font-weight:400}
+@font-face{font-family:Poppins;src:url(../fonts/poppins-latin-500-normal.woff2) format('woff2');font-weight:500}
+@font-face{font-family:Poppins;src:url(../fonts/poppins-latin-600-normal.woff2) format('woff2');font-weight:600}
+:root{--brown:#24120B;--cream:#FBDEA2;--gold:#E0C256;--stone:#F0EDE8;--salmon:#F8B498}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#111;font-family:Poppins}
+.f{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--brown);margin:0 0 20px}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,10,6,.0) 55%,rgba(20,10,6,.62) 100%)}
+.scrimT{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,10,6,.45) 0%,rgba(20,10,6,0) 30%)}
+.chap{position:absolute;left:84px;bottom:230px;color:var(--stone)}
+.chap .rule{width:72px;height:2px;background:var(--cream);margin-bottom:26px}
+.chap .no{font:500 30px/1 Poppins;color:var(--cream);letter-spacing:.12em;margin-bottom:16px}
+.chap .ti{font:500 46px/1.1 Poppins;letter-spacing:.3em;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.chap .sub{font:300 34px/1 Poppins;letter-spacing:.24em;margin-top:18px;color:var(--cream)}
+.loc{position:absolute;left:0;right:0;top:250px;text-align:center;color:var(--stone);font:500 34px/1 Poppins;letter-spacing:.42em;text-shadow:0 2px 20px rgba(0,0,0,.4)}
+.loc .rule{width:60px;height:2px;background:var(--cream);margin:0 auto 28px}
+.title{position:absolute;left:0;right:0;bottom:250px;text-align:center;color:var(--stone)}
+.title .wm{width:780px;margin:0 auto;display:block;color:var(--stone)}
+.title .by{font:500 32px/1 Poppins;letter-spacing:.5em;margin-top:40px;color:var(--cream);padding-left:.5em}
+.teasel{color:var(--cream)}
+.dip{position:absolute;left:0;width:1080px;height:940px;overflow:hidden}
+.dip img{width:100%;height:100%;object-fit:cover}
+.end{text-align:center;color:var(--cream)}
+svg{display:block}
+</style></head>
+<body>
+<div id="frames"></div>
+<script>
+const T=fetchSync('../brand/teasel.svg'), WM=fetchSync('../brand/wt-wordmark.svg'),
+      MONO=fetchSync('../brand/ap-mono.svg'), REALTY=fetchSync('../brand/ap-realty.svg'), TAG=fetchSync('../brand/ap-tag.svg');
+function fetchSync(u){const x=new XMLHttpRequest();x.open('GET',u,false);x.send();return x.responseText}
+const chap=(n,t,s)=>`<div class="scrim"></div><div class="chap"><div class="rule"></div><div class="no">${n}</div><div class="ti">${t}</div>${s?`<div class="sub">${s}</div>`:''}</div>`;
+const F=[
+ `<img class="bg" src="../ai_in/canopy.jpg"><div class="scrimT"></div><div class="loc"><div class="rule"></div>KHAR WEST · MUMBAI</div>`,
+ `<img class="bg" src="../ai_in/tower.jpg">`,
+ `<img class="bg" src="../stills/entrance.jpg" style="object-position:30% 50%"><div class="scrim" style="background:linear-gradient(180deg,rgba(20,10,6,0) 40%,rgba(20,10,6,.7) 100%)"></div>
+  <div class="title"><div class="wm">${WM}</div><div class="by">BY AP REALTY</div></div>`,
+ `<img class="bg" src="../stills/facade.jpg">${chap('01','THE FAÇADE')}`,
+ `<img class="bg" src="../stills/lobby.jpg">${chap('02','THE LOBBY')}`,
+ `<div class="dip" style="top:0"><img src="../stills/lounge.jpg"></div><div class="dip" style="top:980px"><img src="../stills/steps.jpg"></div>`,
+ `<img class="bg" src="../stills/living.jpg" style="object-position:20% 50%">${chap('03','THE RESIDENCES','3 BHK')}`,
+ `<img class="bg" src="../ai_in/bedroom.jpg">`,
+ `<img class="bg" src="../ai_in/rooftop.jpg">${chap('04','THE ROOFTOP')}`,
+ `<div class="dip" style="top:0"><img src="../ai_in/sofas.jpg"></div><div class="dip" style="top:980px"><img src="../stills/pebbles.jpg"></div>`,
+ `<div class="end" style="position:absolute;inset:0">
+   <div class="teasel" style="position:absolute;left:430px;top:170px;width:220px;opacity:.9">${T}</div>
+   <div style="position:absolute;left:150px;top:820px;width:780px;color:var(--salmon)">${WM}</div>
+   <div style="position:absolute;left:0;right:0;top:960px;font:500 32px/1 Poppins;letter-spacing:.42em;color:var(--stone);padding-left:.42em">KHAR WEST · MUMBAI</div>
+   <div style="position:absolute;left:510px;top:1070px;width:60px;height:2px;background:var(--gold)"></div>
+   <div style="position:absolute;left:432px;top:1170px;width:216px;color:var(--cream)">${MONO}</div>
+   <div style="position:absolute;left:424px;top:1335px;width:232px;color:var(--cream)">${REALTY}</div>
+   <div style="position:absolute;left:300px;top:1400px;width:480px;color:var(--cream)">${TAG}</div>
+   <div style="position:absolute;left:0;right:0;bottom:120px;font:400 22px/1.5 Poppins;letter-spacing:.06em;color:rgba(240,237,232,.62)">MahaRERA No. P51800055026 · maharera.maharashtra.gov.in</div>
+  </div>`
+];
+document.getElementById('frames').innerHTML=F.map((h,i)=>`<div class="f" id="f${i+1}">${h}</div>`).join('');
+</script>
+</body></html>

@@ -1,0 +1,10 @@
+node_modules/
+renders/
+.hyperframes/
+ai_in/
+ai_raw/
+# licensed Epidemic Sound files: not for a public repo (re-download via Higgsfield, IDs in CREDITS/TREATMENT)
+audio/sfx_*.mp3
+audio/_pre.f32
+# client source artwork: kept in their Drive
+brand/*.pdf

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 640" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<path class="t-stem" pathLength="1" d="M120,640 C122,560 116,420 120,188"/>
+<path class="t-stem" pathLength="1" d="M119,400 C140,380 182,350 196,301"/>
+<path class="t-head" pathLength="1" d="M120.0,80.0 L124.1,73.7 L126.7,82.1 L132.3,78.3 L133.1,88.3 L139.8,87.3 L138.8,97.9 L146.2,100.0 L143.3,110.4 L150.8,115.3 L146.3,124.6 L153.0,132.0 L147.2,139.4 L152.6,148.5 L145.8,153.6 L149.3,163.7 L142.0,166.1 L143.4,176.3 L136.1,175.7 L135.2,185.5 L128.5,181.9 L125.3,190.3 L120.0,184.0 L114.7,190.3 L111.5,181.9 L104.8,185.5 L103.9,175.7 L96.6,176.3 L98.0,166.1 L90.7,163.7 L94.2,153.6 L87.4,148.5 L92.8,139.4 L87.0,132.0 L93.7,124.6 L89.2,115.3 L96.7,110.4 L93.8,100.0 L101.2,97.9 L100.2,87.3 L106.9,88.3 L107.7,78.3 L113.3,82.1 L115.9,73.7 L120.0,80.0"/>
+<path class="t-seed" pathLength="1" d="M99.0,153.7 L110.7,175.0"/>
+<path class="t-seed" pathLength="1" d="M96.3,128.9 L123.5,178.3"/>
+<path class="t-seed" pathLength="1" d="M98.4,112.7 L131.5,172.9"/>
+<path class="t-seed" pathLength="1" d="M102.5,100.3 L137.5,163.7"/>
+<path class="t-seed" pathLength="1" d="M108.5,91.1 L141.6,151.3"/>
+<path class="t-seed" pathLength="1" d="M116.5,85.7 L143.7,135.1"/>
+<path class="t-seed" pathLength="1" d="M129.3,89.0 L141.0,110.3"/>
+<path class="t-seed" pathLength="1" d="M110.7,89.0 L99.0,110.3"/>
+<path class="t-seed" pathLength="1" d="M123.5,85.7 L96.3,135.1"/>
+<path class="t-seed" pathLength="1" d="M131.5,91.1 L98.4,151.3"/>
+<path class="t-seed" pathLength="1" d="M137.5,100.3 L102.5,163.7"/>
+<path class="t-seed" pathLength="1" d="M141.6,112.7 L108.5,172.9"/>
+<path class="t-seed" pathLength="1" d="M143.7,128.9 L116.5,178.3"/>
+<path class="t-seed" pathLength="1" d="M141.0,153.7 L129.3,175.0"/>
+<path class="t-bract" pathLength="1" d="M120.0,188.0 C95.7,182.0 60.6,162.0 49.8,68.4"/>
+<path class="t-bract" pathLength="1" d="M120.0,188.0 C101.0,182.0 73.7,164.6 65.2,115.2"/>
+<path class="t-bract" pathLength="1" d="M120.0,188.0 C106.6,182.0 87.3,167.2 81.4,151.6"/>
+<path class="t-bract" pathLength="1" d="M120.0,188.0 C144.3,182.0 179.4,162.0 190.2,68.4"/>
+<path class="t-bract" pathLength="1" d="M120.0,188.0 C139.0,182.0 166.3,164.6 174.8,115.2"/>
+<path class="t-bract" pathLength="1" d="M120.0,188.0 C133.4,182.0 152.7,167.2 158.6,151.6"/>
+<path class="t-head" pathLength="1" d="M196.0,237.0 L198.5,233.0 L200.0,238.3 L203.3,235.8 L203.8,241.9 L207.8,241.2 L207.1,247.7 L211.7,248.8 L209.8,255.1 L214.4,258.0 L211.6,263.6 L215.7,268.0 L212.1,272.4 L215.4,277.9 L211.3,280.9 L213.5,287.0 L209.0,288.3 L210.0,294.6 L205.5,294.1 L205.1,300.1 L201.0,297.7 L199.1,303.0 L196.0,299.0 L192.9,303.0 L191.0,297.7 L186.9,300.1 L186.5,294.1 L182.0,294.6 L183.0,288.3 L178.5,287.0 L180.7,280.9 L176.6,277.9 L179.9,272.4 L176.3,268.0 L180.4,263.6 L177.6,258.0 L182.2,255.1 L180.3,248.8 L184.9,247.7 L184.2,241.2 L188.2,241.9 L188.7,235.8 L192.0,238.3 L193.5,233.0 L196.0,237.0"/>
+<path class="t-seed" pathLength="1" d="M184.7,284.7 L188.6,291.7"/>
+<path class="t-seed" pathLength="1" d="M181.9,267.2 L197.6,295.7"/>
+<path class="t-seed" pathLength="1" d="M183.1,256.9 L202.7,292.6"/>
+<path class="t-seed" pathLength="1" d="M185.6,249.1 L206.4,286.9"/>
+<path class="t-seed" pathLength="1" d="M189.3,243.4 L208.9,279.1"/>
+<path class="t-seed" pathLength="1" d="M194.4,240.3 L210.1,268.8"/>
+<path class="t-seed" pathLength="1" d="M203.4,244.3 L207.3,251.3"/>
+<path class="t-seed" pathLength="1" d="M188.6,244.3 L184.7,251.3"/>
+<path class="t-seed" pathLength="1" d="M197.6,240.3 L181.9,268.8"/>
+<path class="t-seed" pathLength="1" d="M202.7,243.4 L183.1,279.1"/>
+<path class="t-seed" pathLength="1" d="M206.4,249.1 L185.6,286.9"/>
+<path class="t-seed" pathLength="1" d="M208.9,256.9 L189.3,292.6"/>
+<path class="t-seed" pathLength="1" d="M210.1,267.2 L194.4,295.7"/>
+<path class="t-seed" pathLength="1" d="M207.3,284.7 L203.4,291.7"/>
+<path class="t-bract" pathLength="1" d="M196.0,301.5 C181.6,297.8 160.8,286.0 154.4,230.2"/>
+<path class="t-bract" pathLength="1" d="M196.0,301.5 C184.8,297.8 168.5,287.5 163.6,258.1"/>
+<path class="t-bract" pathLength="1" d="M196.0,301.5 C188.1,297.8 176.6,289.1 173.1,279.8"/>
+<path class="t-bract" pathLength="1" d="M196.0,301.5 C210.4,297.8 231.2,286.0 237.6,230.2"/>
+<path class="t-bract" pathLength="1" d="M196.0,301.5 C207.2,297.8 223.5,287.5 228.4,258.1"/>
+<path class="t-bract" pathLength="1" d="M196.0,301.5 C203.9,297.8 215.4,289.1 218.9,279.8"/>
+<path class="t-leaf" pathLength="1" d="M120.0,490.0 C109.1,456.1 66.0,425.0 27.0,417.4 C46.3,450.2 86.9,484.4 120.0,490.0"/>
+<path class="t-vein" pathLength="1" d="M120.0,490.0 Q80.0,454.9 41.6,427.5"/>
+<path class="t-leaf" pathLength="1" d="M120.0,490.0 C155.6,487.6 196.2,453.3 213.0,417.4 C176.5,428.1 133.4,459.2 120.0,490.0"/>
+<path class="t-vein" pathLength="1" d="M120.0,490.0 Q163.7,459.7 199.7,429.0"/>
+<path class="t-leaf" pathLength="1" d="M120.0,400.0 C115.3,374.6 87.1,349.4 59.6,341.6 C70.4,366.7 96.6,394.0 120.0,400.0"/>
+<path class="t-vein" pathLength="1" d="M120.0,400.0 Q94.4,372.1 69.2,349.9"/>
+<path class="t-leaf" pathLength="1" d="M120.0,400.0 C145.5,396.2 171.7,368.9 180.4,341.6 C155.0,351.6 126.8,376.8 120.0,400.0"/>
+<path class="t-vein" pathLength="1" d="M120.0,400.0 Q148.8,375.4 171.9,350.9"/>
+</svg>
