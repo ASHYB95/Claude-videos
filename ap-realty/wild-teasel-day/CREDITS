@@ -1,0 +1,16 @@
+AP Realty — Wild Teasel · "A Day at Wild Teasel"
+
+Photography, logos and signage artwork: AP Realty (client supplied)
+People added to the client's room photos: Higgsfield · Seedream 5.5 (image edit)
+AI motion (image-to-video): Higgsfield · Seedance 2.5 (bedroom, living room, lounge, rooftop);
+  canopy and tower clips reused from "Taken Root" (MiniMax Hailuo 2.3)
+Voiceover: ElevenLabs v4 (via Higgsfield), preset voice "Alistair"
+Music: ElevenLabs Music v2.5 (via Higgsfield), generated for "Taken Root"
+Sound effects: Epidemic Sound
+  - Ambience, Forest, Summer, Calm, Distant Birds, Light Wind In Trees (epidemic_sound:0af86c94-a88b-4859-8807-467f81b0f72b)
+  - Magic, Angelic, Swell, Peaceful, Shimmer, Chime 09 (epidemic_sound:913d5848-1654-436a-8b49-9d57970f73a3)
+  The raw SFX files are not in the repo (licensed); audio/mix.py expects them as audio/sfx_ambience.mp3, sfx_shimmer.mp3
+  (sfx_whoosh.mp3 is not used in this cut).
+Font: Poppins by Indian Type Foundry, SIL Open Font License 1.1 (fonts/Poppins-OFL.txt)
+Animation: GSAP (vendor/gsap.min.js), rendered with HyperFrames
+Teasel illustration: generated (see ../wild-teasel/scripts/teasel_svg.py)

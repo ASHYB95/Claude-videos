@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>AP Realty — Wild Teasel · A Day at Wild Teasel</title>
+<!-- GENERATED from src/index.src.html by scripts/build.py (inlines brand SVGs). Edit the source, then rebuild. -->
+<script src="vendor/gsap.min.js"></script>
+<style>
+@font-face{font-family:Poppins;font-weight:300;src:url(fonts/poppins-latin-300-normal.woff2) format('woff2');font-display:block}
+@font-face{font-family:Poppins;font-weight:400;src:url(fonts/poppins-latin-400-normal.woff2) format('woff2');font-display:block}
+@font-face{font-family:Poppins;font-weight:500;src:url(fonts/poppins-latin-500-normal.woff2) format('woff2');font-display:block}
+@font-face{font-family:Poppins;font-weight:600;src:url(fonts/poppins-latin-600-normal.woff2) format('woff2');font-display:block}
+:root{--brown:#24120B;--cream:#FBDEA2;--gold:#E0C256;--stone:#F0EDE8;--salmon:#F8B498}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--brown)}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--brown);font-family:Poppins,sans-serif;color:var(--stone)}
+.clip{position:absolute;inset:0;overflow:hidden}
+svg{display:block;width:100%;height:auto}
+
+/* shots */
+.kb{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover}
+video.full{width:1080px;height:1920px;object-fit:cover}
+
+/* overlays */
+.vig{background:radial-gradient(ellipse 120% 90% at 50% 45%,rgba(20,10,6,0) 55%,rgba(20,10,6,.42) 100%)}
+.scrimB{background:linear-gradient(180deg,rgba(20,10,6,0) 50%,rgba(20,10,6,.72) 100%)}
+.scrimT{background:radial-gradient(ellipse 70% 9% at 50% 15%,rgba(20,10,6,.45) 0%,rgba(20,10,6,0) 100%),linear-gradient(180deg,rgba(20,10,6,.62) 0%,rgba(20,10,6,.25) 18%,rgba(20,10,6,0) 34%)}
+.loc{position:absolute;left:0;right:0;top:250px;text-align:center;font:500 34px/1 Poppins;letter-spacing:.42em;padding-left:.42em;text-shadow:0 1px 3px rgba(0,0,0,.45),0 2px 22px rgba(0,0,0,.55)}
+.loc .rule{width:60px;height:2px;background:var(--cream);margin:0 auto 28px}
+.chap{position:absolute;left:84px;bottom:230px}
+.chap .rule{width:72px;height:2px;background:var(--cream);margin-bottom:26px}
+.chap .mask{overflow:hidden;padding-bottom:6px}
+.chap .ti{font:500 46px/1.1 Poppins;letter-spacing:.3em;text-shadow:0 2px 24px rgba(0,0,0,.45)}
+
+/* end card */
+#end{background:radial-gradient(ellipse 90% 60% at 50% 38%,#3a1f13 0%,#24120B 62%,#1a0c07 100%)}
+#eTeasel{position:absolute;left:430px;top:170px;width:220px;color:var(--cream)}
+#eTeasel path{stroke-dasharray:1 3;stroke-dashoffset:1.05}
+#eWm{position:absolute;left:150px;top:820px;width:780px;color:var(--salmon)}
+#eLoc{position:absolute;left:0;right:0;top:960px;text-align:center;font:500 32px/1 Poppins;letter-spacing:.42em;padding-left:.42em;color:var(--stone)}
+#eRule{position:absolute;left:510px;top:1070px;width:60px;height:2px;background:var(--gold)}
+#eMono{position:absolute;left:413px;top:1150px;width:253px;color:var(--cream)}
+#eRealty{position:absolute;left:404px;top:1338px;width:271px;color:var(--cream)}
+#eTag{position:absolute;left:260px;top:1398px;width:560px;color:var(--cream)}
+#eRera{position:absolute;left:0;right:0;bottom:110px;text-align:center;font:400 28px/1.45 Poppins;letter-spacing:.05em;color:rgba(240,237,232,.72)}
+#black{background:#000}
+</style>
+</head>
+<body>
+<!-- Cuts sit on the music's beat grid (≈0.394 s; 3 beats ≈ 1.18 s), snapped to whole frames at 30 fps. -->
+<div id="root" data-composition-id="main" data-start="0" data-duration="22.2" data-width="1080" data-height="1920">
+
+  <!-- 1 canopy · 2 tower (existing clips) · 3 entrance letters (photo) -->
+  <video id="v1" class="clip full" src="media/canopy.mp4" muted data-start="0" data-duration="1.1667" data-media-start="0" data-track-index="1"></video>
+  <video id="v2" class="clip full" src="media/tower.mp4" muted data-start="1.1667" data-duration="1.2" data-media-start="0" data-track-index="2"></video>
+  <div id="s3" class="clip" data-start="2.3667" data-duration="1.1667" data-track-index="3"><img class="kb" data-layout-allow-overflow src="media/entrance.jpg" alt=""></div>
+
+  <!-- 4 bedroom wide · 5 bedroom punch-in (same AI clip, later moment) -->
+  <video id="v4" class="clip full" src="media/bedroom.mp4" muted data-start="3.5333" data-duration="1.2" data-media-start="0.5" data-track-index="4"></video>
+  <video id="v5" class="clip full" src="media/bedroom.mp4" muted data-start="4.7333" data-duration="1.1667" data-media-start="2.45" data-track-index="5"></video>
+
+  <!-- 6 living room, Dad (AI) · 7 lobby (photo) · 8 lounge, Mum (AI) · 9 lit steps (photo) · 10 rooftop, family (AI) -->
+  <video id="v6" class="clip full" src="media/living.mp4" muted data-start="5.9" data-duration="2.3667" data-media-start="1.1" data-track-index="6"></video>
+  <div id="s7" class="clip" data-start="8.2667" data-duration="1.1667" data-track-index="7"><img class="kb" data-layout-allow-overflow src="media/lobby.jpg" alt=""></div>
+  <video id="v8" class="clip full" src="media/lounge.mp4" muted data-start="9.4333" data-duration="2.3667" data-media-start="1.2" data-track-index="8"></video>
+  <div id="s9" class="clip" data-start="11.8" data-duration="1.2" data-track-index="9"><img class="kb" data-layout-allow-overflow src="media/steps.jpg" alt=""></div>
+  <video id="v10" class="clip full" src="media/rooftop.mp4" muted data-start="13.0" data-duration="3.5333" data-media-start="0.45" data-track-index="10"></video>
+
+  <!-- overlays -->
+  <div id="vig" class="clip vig" data-start="0" data-duration="16.5333" data-track-index="11"></div>
+
+  <div id="o1" class="clip" data-start="0" data-duration="2.3667" data-track-index="12">
+    <div class="clip scrimT"></div>
+    <div class="loc"><div class="rule"></div><div class="txt">KHAR WEST · MUMBAI</div></div>
+  </div>
+
+  <div id="c1" class="clip" data-start="3.5333" data-duration="2.3667" data-track-index="13">
+    <div class="clip scrimB"></div>
+    <div class="chap"><div class="rule"></div><div class="mask"><div class="ti" data-layout-allow-overflow data-layout-allow-occlusion>MORNING</div></div></div>
+  </div>
+  <div id="c2" class="clip" data-start="9.4333" data-duration="2.3667" data-track-index="14">
+    <div class="clip scrimB"></div>
+    <div class="chap"><div class="rule"></div><div class="mask"><div class="ti" data-layout-allow-overflow data-layout-allow-occlusion>AFTERNOON</div></div></div>
+  </div>
+  <div id="c3" class="clip" data-start="13.0" data-duration="3.5333" data-track-index="15">
+    <div class="clip scrimB"></div>
+    <div class="chap"><div class="rule"></div><div class="mask"><div class="ti" data-layout-allow-overflow data-layout-allow-occlusion>EVENING</div></div></div>
+  </div>
+
+  <!-- 11 end card -->
+  <div id="end" class="clip" data-start="16.1333" data-duration="6.0667" data-track-index="16">
+    <div id="eTeasel">{{TEASEL}}</div>
+    <div id="eWm">{{WM}}</div>
+    <div id="eLoc">KHAR WEST · MUMBAI</div>
+    <div id="eRule"></div>
+    <div id="eMono">{{MONO}}</div>
+    <div id="eRealty">{{REALTY}}</div>
+    <div id="eTag">{{TAG}}</div>
+    <div id="eRera">MahaRERA No. P51800055026<br>maharera.maharashtra.gov.in</div>
+  </div>
+
+  <div id="black" class="clip" data-start="0" data-duration="22.2" data-track-index="17"></div>
+
+  <audio id="mix" src="audio/mix.wav" data-start="0" data-duration="22.2" data-track-index="30"></audio>
+</div>
+
+<script>
+const tl = gsap.timeline({ paused: true });
+const N = { ease: 'none' };
+
+// in from black, out to black
+tl.fromTo('#black', { opacity: 1 }, { opacity: 0, duration: 0.3, ease: 'power1.out' }, 0);
+tl.to('#black', { opacity: 1, duration: 0.45, ease: 'power1.in' }, 21.7);
+
+// shot moves (hard cuts between shots; each move runs the length of its shot)
+tl.fromTo('#v1', { scale: 1.05, y: 10 }, { scale: 1.1, y: -15, duration: 1.1667, ...N }, 0);
+tl.fromTo('#v2', { scale: 1.04, y: 15 }, { scale: 1.08, y: -10, duration: 1.2, ...N }, 1.1667);
+tl.fromTo('#s3 .kb', { scale: 1.0 }, { scale: 1.07, duration: 1.1667, ...N }, 2.3667);
+tl.fromTo('#v4', { scale: 1.0 }, { scale: 1.02, duration: 1.2, ...N }, 3.5333);
+// punch-in: ×1.45 centred on mother, daughter and the book (origin solved so (620,800) lands mid-frame)
+tl.fromTo('#v5', { scale: 1.45, transformOrigin: '798px 444px' }, { scale: 1.5, duration: 1.1667, ...N }, 4.7333);
+// living: slight crop from the left keeps the door frame out of the first second
+tl.fromTo('#v6', { scale: 1.08, transformOrigin: '75% 50%' }, { scale: 1.1, duration: 2.3667, ...N }, 5.9);
+tl.fromTo('#s7 .kb', { scale: 1.1, x: -40 }, { scale: 1.1, x: 40, duration: 1.1667, ...N }, 8.2667);
+tl.fromTo('#v8', { scale: 1.0 }, { scale: 1.03, duration: 2.3667, ...N }, 9.4333);
+tl.fromTo('#s9 .kb', { scale: 1.0, transformOrigin: '50% 70%' }, { scale: 1.08, duration: 1.2, ...N }, 11.8);
+tl.fromTo('#v10', { scale: 1.0 }, { scale: 1.03, duration: 3.5333, ...N }, 13.0);
+
+// location label over canopy and tower
+tl.fromTo('#o1 .rule', { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: 'power2.out' }, 0.25);
+tl.fromTo('#o1 .txt', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }, 0.35);
+tl.to('#o1 .loc', { opacity: 0, duration: 0.3, ease: 'power1.in' }, 2.0);
+tl.to('#o1 .scrimT', { opacity: 0, duration: 0.3, ease: 'none' }, 2.0667);
+
+// time-of-day labels; scrims clear before the next shot (or with the end-card dissolve)
+function label(id, t, out, scrimOut) {
+  tl.fromTo(`${id} .rule`, { scaleX: 0, transformOrigin: '0% 50%' }, { scaleX: 1, duration: 0.45, ease: 'power2.out' }, t + 0.1);
+  tl.fromTo(`${id} .ti`, { yPercent: 110 }, { yPercent: 0, duration: 0.6, ease: 'power3.out' }, t + 0.2);
+  tl.to(`${id} .chap`, { opacity: 0, duration: 0.3, ease: 'power1.in' }, out);
+  tl.to(`${id} .scrimB`, { opacity: 0, duration: 0.35, ease: 'none' }, scrimOut);
+}
+label('#c1', 3.5333, 5.5, 5.55);
+label('#c2', 9.4333, 11.4, 11.45);
+label('#c3', 13.0, 15.75, 16.1833);
+
+// end card (dissolves in over the rooftop)
+const E = 16.1333;
+tl.fromTo('#end', { opacity: 0 }, { opacity: 1, duration: 0.4, ease: 'none' }, E);
+tl.fromTo('#eTeasel .t-stem', { strokeDashoffset: 1.05, opacity: 0 }, { strokeDashoffset: 0, opacity: 1, duration: 1.1, ease: 'power2.inOut', stagger: 0.15 }, E + 0.2);
+tl.fromTo('#eTeasel .t-leaf, #eTeasel .t-vein', { strokeDashoffset: 1.05, opacity: 0 }, { strokeDashoffset: 0, opacity: 1, duration: 0.8, ease: 'power2.out', stagger: 0.06 }, E + 0.7);
+tl.fromTo('#eTeasel .t-head, #eTeasel .t-bract', { strokeDashoffset: 1.05, opacity: 0 }, { strokeDashoffset: 0, opacity: 1, duration: 0.9, ease: 'power2.out', stagger: 0.05 }, E + 1.0);
+tl.fromTo('#eTeasel .t-seed', { strokeDashoffset: 1.05, opacity: 0 }, { strokeDashoffset: 0, opacity: 1, duration: 0.5, ease: 'power1.out', stagger: 0.012 }, E + 1.4);
+tl.fromTo('#eWm', { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.0, ease: 'power2.inOut' }, E + 0.5);
+tl.fromTo('#eLoc', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }, E + 1.15);
+tl.fromTo('#eRule', { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: 'power2.out' }, E + 1.45);
+tl.fromTo('#eMono', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out' }, E + 1.65);
+tl.fromTo('#eRealty', { opacity: 0 }, { opacity: 1, duration: 0.6, ease: 'power1.out' }, E + 1.95);
+tl.fromTo('#eTag', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }, E + 2.2);
+tl.fromTo('#eRera', { opacity: 0 }, { opacity: 1, duration: 0.6, ease: 'power1.out' }, E + 2.7);
+tl.fromTo('#eTeasel', { y: 10 }, { y: -6, duration: 22.2 - (E + 0.2), ...N }, E + 0.2);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['main'] = tl;
+</script>
+</body>
+</html>
