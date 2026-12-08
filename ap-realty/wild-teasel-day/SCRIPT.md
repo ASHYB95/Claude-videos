@@ -1,6 +1,7 @@
-# A Day at Wild Teasel — as cut (22.2 s, 9:16)
+# A Day at Wild Teasel — as cut (21.4 s, 9:16)
 
-Storyboard: `../wild-teasel/storyboard-v4/` (approved, with shots 4 and 5 cut to about a second each).
+Storyboard: `../wild-teasel/storyboard-v4/` (approved, with shots 4 and 5 cut to about a second each;
+the lobby and lit-steps photo inserts were cut after review so the film stays with the family).
 Cuts sit on the music's beat grid (≈0.394 s), snapped to whole frames at 30 fps. Hard cuts; the end card dissolves in.
 
 | # | Time (s) | Shot | On screen | Voiceover |
@@ -11,11 +12,9 @@ Cuts sit on the music's beat grid (≈0.394 s), snapped to whole frames at 30 fp
 | 4 | 3.53–4.73 | Bedroom: Mum and daughter reading (AI) | MORNING | "mornings start slow, and full of light." |
 | 5 | 4.73–5.90 | Bedroom punch-in, same clip | | |
 | 6 | 5.90–8.27 | Living room: Dad with his coffee at the window (AI) | | "Coffee comes with a view." |
-| 7 | 8.27–9.43 | Lobby drift (photo) | | |
-| 8 | 9.43–11.80 | Lobby lounge: Mum reading, chai (AI) | AFTERNOON | "Afternoons: a quiet corner, and a cup of chai." |
-| 9 | 11.80–13.00 | Lit steps, push in (photo) | | |
-| 10 | 13.00–16.53 | Rooftop at golden hour: the family (AI) | EVENING | "And evenings, we all meet on the rooftop." |
-| 11 | 16.13–22.20 | End card: teasel, WILD TEASEL, Khar West · Mumbai, AP Realty, MahaRERA no. | | "Wild Teasel. Shaping the future, for generations." |
+| 7 | 8.27–12.20 | Lobby lounge: Mum reading, chai comes into view (AI) | AFTERNOON | "Afternoons: a quiet corner, and a cup of chai." |
+| 8 | 12.20–15.77 | Rooftop at golden hour: the family (AI) | EVENING | "And evenings, we all meet on the rooftop." |
+| 9 | 15.37–21.40 | End card: teasel, WILD TEASEL, Khar West · Mumbai, AP Realty, MahaRERA no. | | "Wild Teasel. Shaping the future, for generations." |
 
 Facts used: Khar West, Mumbai; MahaRERA P51800055026 (to be confirmed by the client, with the QR code).
 

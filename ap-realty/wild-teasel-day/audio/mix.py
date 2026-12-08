@@ -2,7 +2,7 @@
 # → audio/mix.wav at -14 LUFS, and wild-teasel-day.srt from the same VO placements.
 # Usage: python3 audio/mix.py
 import numpy as np, subprocess, os
-SR = 48000; DUR = 22.2; N = int(SR * DUR)
+SR = 48000; DUR = 21.4; N = int(SR * DUR)
 here = os.path.dirname(os.path.abspath(__file__)); root = os.path.dirname(here)
 
 def load(p, ss=0.0, t=None):
@@ -37,9 +37,9 @@ VO = [
     ('n1', 0.15, [], ['In the leafy lanes of Khar West,']),
     ('n2', 3.35, [(1.578, 1.830, 0.15)], ['mornings start slow, and full of light.']),
     ('n3', 6.60, [], ['Coffee comes with a view.']),
-    ('n4', 9.35, [(0.959, 1.365, 0.25), (2.362, 2.580, 0.15)], ['Afternoons: a quiet corner, and a cup of chai.']),
-    ('n5', 13.15, [], ['And evenings, we all meet on the rooftop.']),
-    ('n6', 16.75, [], ['Wild Teasel.', 'Shaping the future, for generations.']),
+    ('n4', 8.45, [(0.959, 1.365, 0.25), (2.362, 2.580, 0.15)], ['Afternoons: a quiet corner, and a cup of chai.']),
+    ('n5', 12.35, [], ['And evenings, we all meet on the rooftop.']),
+    ('n6', 15.95, [], ['Wild Teasel.', 'Shaping the future, for generations.']),
 ]
 cues = []
 for k, t, cuts, lines in VO:
@@ -59,7 +59,7 @@ vref = rms(vo)
 
 # ---- music: from its top; the cuts sit on its beat grid. Fade out under the end card.
 mus = load(f'{here}/music.mp3')[:N]; mus = np.pad(mus, ((0, N - len(mus)), (0, 0)))
-k = int(1.6 * SR); mus[N - k:] *= np.linspace(1, 0, k)[:, None] ** 1.5      # fade 20.6 → 22.2
+k = int(1.6 * SR); mus[N - k:] *= np.linspace(1, 0, k)[:, None] ** 1.5      # fade 19.8 → 21.4
 act = np.abs(vo).max(1) > 0.01
 w = int(0.3 * SR); act = np.convolve(act.astype(float), np.ones(w) / w, 'same') > 0.02
 duck = np.where(act, db(-7), 1.0); s = int(0.2 * SR); duck = np.convolve(duck, np.ones(s) / s, 'same')
@@ -70,9 +70,9 @@ def sfx(name, ss=0.0, t=None):
     x = load(f'{here}/{name}.mp3', ss, t); return x / rms(x) * vref
 amb = sfx('sfx_ambience', 12.0, 40.0)
 place(out, fade(amb[:int(3.4 * SR)], 0.3, 1.0), 0.0, db(-18))                # birds and breeze: canopy, tower
-place(out, fade(amb[int(10 * SR):int(13.8 * SR)], 0.4, 0.9), 13.0, db(-20))  # rooftop
+place(out, fade(amb[int(10 * SR):int(13.6 * SR)], 0.4, 0.9), 12.2, db(-20))  # rooftop
 sh = sfx('sfx_shimmer'); SPK = 1.8                                           # shimmer swells to ~1.8 s
-place(out, sh, 16.63 + 0.5 - SPK, db(-16))                                   # wordmark wipe on the end card
+place(out, sh, 15.3667 + 1.0 - SPK, db(-16))                                 # wordmark wipe on the end card
 
 out += vo
 fo = int(0.4 * SR); out[-fo:] *= np.linspace(1, 0, fo)[:, None] ** 2
