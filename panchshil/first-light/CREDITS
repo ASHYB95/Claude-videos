@@ -1,0 +1,14 @@
+First light, last light — Panchshil × YOO Villas & Omnia Residences · 9:16, 1080×1920, 25 fps, 20.5 s
+
+Footage: client-supplied, Panchshil shared Drive.
+  YOO Villas — "Yoo Villa Raw Videos" (Sony XAVC, Oct 2023, shot vertically) and "Yoo Villas" (Canon 5D, Sep 2022).
+  Omnia Residences — client's finished film OMNIA_V9.mov (1920×1080, CGI renders), cropped to 9:16 and upscaled.
+  The raw Omnia folder linked in the asset sheet was not accessible to us.
+Omnia legal: MahaRERA Reg. No. PR1170002501331 and QR link (maharerait.maharashtra.gov.in/project/view/59773)
+  taken from the end card of the client's Omnia film; QR redrawn from its decoded URL.
+Logo: Panchshil logo cropped from the end card of Panchshil's own reel (instagram.com/reel/DgZ8iuRowhY).
+Style reference: same reel (supplied by the agency).
+Music: original synthesis (build/score.py), piano + strings, D major.
+SFX: the clips' own location sound (ball bounces, cue strike, glass clink).
+Fonts: Cormorant Garamond (OFL), Jost (OFL).
+Edit: ffmpeg (build/edit.py, build/finish.py).
