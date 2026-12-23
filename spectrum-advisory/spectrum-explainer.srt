@@ -1,43 +1,116 @@
 1
-00:00:00,520 --> 00:00:01,970
+00:00:00,800 --> 00:00:02,630
 Your building has a history.
 
 2
-00:00:02,780 --> 00:00:05,310
-And everyone in it has a question about its future.
+00:00:03,100 --> 00:00:05,070
+And everyone in it has a question.
 
 3
-00:00:06,100 --> 00:00:08,930
-Negotiations. Legalities. Expectations.
+00:00:05,100 --> 00:00:06,870
+How much area will I get?
 
 4
-00:00:09,740 --> 00:00:12,590
-Spectrum Advisory Group is your independent guide.
+00:00:07,140 --> 00:00:08,820
+Which developer do we trust?
 
 5
-00:00:13,220 --> 00:00:14,540
-We test feasibility,
+00:00:08,850 --> 00:00:10,900
+Where do we live, until it's ready?
 
 6
-00:00:14,560 --> 00:00:17,290
-build consensus, and compare developers fairly.
+00:00:11,100 --> 00:00:12,650
+What if the work stalls?
 
 7
-00:00:18,000 --> 00:00:19,810
-We help negotiate your terms:
+00:00:12,680 --> 00:00:14,870
+And when do we get the keys?
 
 8
-00:00:19,900 --> 00:00:22,230
-corpus, transit rent, safeguards.
+00:00:15,400 --> 00:00:16,740
+Negotiations.
 
 9
-00:00:22,780 --> 00:00:24,590
-And we stay until you have the keys.
+00:00:16,830 --> 00:00:17,940
+Legalities.
 
 10
-00:00:24,640 --> 00:00:26,290
-New building. Same roots.
+00:00:18,020 --> 00:00:19,920
+Expectations.
 
 11
-00:00:27,320 --> 00:00:28,790
+00:00:20,150 --> 00:00:22,750
+Spectrum Advisory Group brings independent
+
+12
+00:00:22,780 --> 00:00:24,660
+guidance through redevelopment,
+
+13
+00:00:24,750 --> 00:00:28,370
+for housing societies, landowners and families.
+
+14
+00:00:28,400 --> 00:00:31,300
+We're with you from first exploration to handover.
+
+15
+00:00:31,500 --> 00:00:33,140
+We test feasibility.
+
+16
+00:00:33,250 --> 00:00:34,790
+We build consensus.
+
+17
+00:00:34,930 --> 00:00:37,940
+And we help you select a developer, fairly.
+
+18
+00:00:38,200 --> 00:00:40,230
+Then, we help you negotiate the commercial
+
+19
+00:00:40,260 --> 00:00:41,490
+and legal terms:
+
+20
+00:00:41,580 --> 00:00:44,450
+corpus, transit rent, area benefits,
+
+21
+00:00:44,480 --> 00:00:46,470
+bank guarantees, timelines,
+
+22
+00:00:46,500 --> 00:00:48,110
+and safeguards.
+
+23
+00:00:48,900 --> 00:00:50,930
+And through execution and handover,
+
+24
+00:00:50,960 --> 00:00:53,570
+we stay, until you have the keys.
+
+25
+00:00:53,600 --> 00:00:54,650
+New building.
+
+26
+00:00:54,950 --> 00:00:56,220
+Same roots.
+
+27
+00:00:57,500 --> 00:00:59,160
 Start with a conversation.
+
+28
+00:00:59,350 --> 00:01:01,970
+Message or email Ashok Bahirwani,
+
+29
+00:01:02,000 --> 00:01:04,300
+Principal Redevelopment Advisor.
+

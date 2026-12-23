@@ -1,5 +1,13 @@
 Logo, icons, facts: Spectrum Advisory Group company profile (supplied by client)
 Illustration, animation, score: made for this film
-Voice: ElevenLabs "George" (premade voice). Sound effects: ElevenLabs sound generation, reused from earlier projects in this repo
+Voice: ElevenLabs "George" (premade voice)
+Piano: Salamander Grand Piano samples by Alexander Holm, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), retuned and mixed
+Strings: FluidR3 GM soundfont by Frank Wen (MIT)
+Sound effects: Epidemic Sound, downloaded through Higgsfield. The recordings themselves are not in this repo:
+  ambience   cef13e1d-2984-4a31-aa91-b40f12c246e9  Residential neighbourhood, afternoon, from room, India, Kolkata 02
+  air_clean  f8576ec3-e1ec-4d36-992e-06f8e5574837  Whoosh, soft, clean
+  low_long   0fd74260-bed7-4f67-a69c-4058477e1506  Whoosh, low, long 01
+  block      3aa6f1e7-4fec-4b6a-9f0d-5114ee65d28e  Concrete block, set down on ground 01
+  low_thud   b56bb53e-c3de-4b89-8885-8d7a02cbeba3  Boots down on wood, short low rumble
 Fonts: Gelasio (SIL OFL 1.1), Arimo (SIL OFL 1.1)
 Note: the ElevenLabs free plan does not include commercial use rights; check the plan before publishing
