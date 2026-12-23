@@ -1,3 +1,23 @@
+# A Solitary Week: 40-second sample
+
+**Current brief:** vertical sample, 40 seconds, ends on "Watch the full thing on YouTube". No credit to the writer in the video (agreed with him).
+**Rule:** every spoken and captioned word is Rohan's own, never reworded. Lines may be left out, not changed. The only added words are the end card.
+
+| Time | Shot | His words |
+|---|---|---|
+| 0-4 | The pose, the pencil | If I was not around, she says, you would be bored stiff within the week. |
+| 4-5.5 | Title | |
+| 5.5-13.5 | Waking Up, Pro | You are not woken up by an AC draught gooseflesh-ing its way up your limbs because you have been robbed of your portion of the blanket. |
+| 13.5-19.5 | Waking Up, Con | Sole control of the blanket may lead to an injudicious use of the 'snooze alarm' button. |
+| 19.5-27 | Meal Planning | Every day, you can / have to decide what you want to eat. |
+| 27-31.5 | Sleeping, Pro | You can keep the lights on and read, as late into the night as you wish. |
+| 31.5-37.25 | Sleeping, Con (cut off at the light switch) | When you plump your pillow, kick out the blanket and mumble goodnight as you switch off the light, |
+| 37.25-40 | End card | |
+
+`story.js` holds the timeline (`?cut=full` shows the longer cut). `build.sh` rebuilds everything. The notes below are from the first, paraphrased draft and are kept for the visual ideas only.
+
+---
+
 # A Solitary Week: treatment
 
 45–60 s, vertical 1080×1920, 24 fps. 1930s rubber hose cartoon, drawn entirely in code. English voice and burned-in captions.

@@ -14,9 +14,9 @@ export function tag(g, text, cx, cy, size = 40) {
 }
 export function wrap(g, text, max) { const out = []; let l = ''; for (const w of text.split(' ')) { const n = l ? l + ' ' + w : w; if (g.measureText(n).width > max && l) { out.push(l); l = w; } else l = n; } out.push(l);
   if (out.length === 2) { const ws = text.split(' '); let best = null; for (let i = 1; i < ws.length; i++) { const a = ws.slice(0, i).join(' '), b = ws.slice(i).join(' '), m = Math.max(g.measureText(a).width, g.measureText(b).width); if (m <= max && (!best || m < best.m)) best = { m, a, b }; } if (best) return [best.a, best.b]; } return out; }
-export function caption(g, text, cy = 1505, size = 58) {
+export function caption(g, text, cy = 1505, size = 56) {
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = `${size}px "IM Fell English SC"`; g.textAlign = 'center'; g.textBaseline = 'middle';
-  const lines = wrap(g, text, 800), w = Math.max(...lines.map(l => g.measureText(l).width)) + 110, lh = size * 1.12, h = lh * lines.length + 62, x0 = 540 - w / 2, y0 = cy - h / 2;
+  const lines = wrap(g, text, 850), w = Math.max(...lines.map(l => g.measureText(l).width)) + 110, lh = size * 1.12, h = lh * lines.length + 62, x0 = 540 - w / 2, y0 = cy - h / 2;
   g.fillStyle = 'rgba(12,11,10,.94)'; g.beginPath(); g.roundRect(x0, y0, w, h, 14); g.fill();
   g.strokeStyle = P.paper; g.lineWidth = 3.4; g.beginPath(); g.roundRect(x0 + 10, y0 + 10, w - 20, h - 20, 10); g.stroke(); g.lineWidth = 1.5; g.beginPath(); g.roundRect(x0 + 17, y0 + 17, w - 34, h - 34, 7); g.stroke();
   g.fillStyle = P.white; lines.forEach((l, i) => g.fillText(l, 540, cy + (i - (lines.length - 1) / 2) * lh + size * .05)); g.restore();

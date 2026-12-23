@@ -7,9 +7,9 @@ const b64 = f => fs.readFileSync(f).toString('base64');
 const font = (n, f) => `@font-face{font-family:'${n}';src:url(data:font/ttf;base64,${b64(f)})}`;
 const ff = fs.readdirSync(path.join(root, 'fonts')); const pick = re => path.join(root, 'fonts', ff.find(f => re.test(f)));
 const cards = SHOTS.map(([t, id, at, framing, note], i) => {
-  const end = SHOTS[i + 1]?.[0] ?? DUR, says = LINES.filter(l => l[1] >= t - .01 && l[1] < end).map(l => l[2]);
+  const end = SHOTS[i + 1]?.[0] ?? DUR, says = LINES.flatMap(([, t0, ps]) => ps.map(([o, x]) => [t0 + o, x])).filter(l => l[0] >= t - .2 && l[0] < end - .2).map(l => l[1]);
   const s = STAMPS[id];
-  return `<div class=c><img src="data:image/jpeg;base64,${b64([`f_${at}.jpg`, `f_${at.toFixed(1)}.jpg`].map(n => path.join(src, n)).find(fs.existsSync))}"><div class=t><b>${i + 1}</b><span>${(+(end - t).toFixed(1))} sec</span><span>${framing}</span></div><p>${note}</p><q>${says.length ? (s ? `${s[0][0] + s[0].slice(1).toLowerCase()}. ` : '') + says.join(' ') : '(silence)'}</q></div>`;
+  return `<div class=c><img src="data:image/jpeg;base64,${b64([`f_${at}.jpg`, `f_${at.toFixed(1)}.jpg`].map(n => path.join(src, n)).find(fs.existsSync))}"><div class=t><b>${i + 1}</b><span>${(+(end - t).toFixed(1))} sec</span><span>${framing}</span></div><p>${note}</p><q>${says.length ? (s && !(i && STAMPS[SHOTS[i - 1][1]]?.join() === s.join()) ? `${s[0][0] + s[0].slice(1).toLowerCase()}: ` : '') + says.join(' ') : '(no words)'}</q></div>`;
 }).join('');
 const html = `<meta charset=utf8><style>${font('Shr', pick(/^Shrik.*ttf/))}${font('Lime', pick(/^Lime.*ttf/))}
 body{margin:0;background:#D8D4C9;color:#15130F;width:2000px;font-family:Georgia,'DejaVu Serif',serif}header{padding:56px 60px 30px;display:flex;align-items:baseline;gap:36px}h1{font:400 92px Shr;margin:0}header span{font:34px Lime}

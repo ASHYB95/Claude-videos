@@ -1,42 +1,38 @@
-// story.js: the one timeline. 120 BPM, one beat = 0.5 s = 12 frames. Everything (picture, voice, captions, score) reads this.
+// story.js: shots, narration, stamps. Every spoken and captioned word is Rohan's own; nothing here may be reworded.
+// Two cuts share one timeline: the 40 s sample (default) and the longer cut (?cut=full).
+const FULL = new URLSearchParams(globalThis.location?.search || '').get('cut') === 'full';
 export const BEAT = .5;
-export const SHOTS = [ // start, id, storyboard time, framing, note
-  [0, 'window', 1.6, 'Full, slow push', 'His noble pose. She taps her foot.'],
-  [3.5, 'profile', 5.4, 'Close-up', 'The pencil he is nibbling looks at us.'],
-  [7, 'title', 9.6, 'Full, locked', 'Door shuts. He celebrates. The furniture exchanges looks.'],
-  [11, 'blanket', 12.9, 'From above', 'One man, whole bed.'],
-  [14, 'snooze', 15.55, 'Insert, punch-ins', 'The clock is flattened again and again. Day, night, day.'],
-  [17.5, 'fridge1', 19.6, 'Full, locked', 'A feast. The fridge beams.'],
-  [21, 'fridge2', 23.4, 'Same shot', 'One lemon. The fridge is asleep. He is a puddle.'],
-  [25, 'shower', 26.4, 'Medium', 'Singing. Three hairs dancing.'],
-  [27.5, 'drain', 29.2, 'Macro, from above', 'A hair waves goodbye. The soap takes off its hat.'],
-  [30.5, 'read', 32.2, 'Medium', 'The lamp reads over his shoulder.'],
-  [33.5, 'dark', 40.6, 'Same shot, very long', 'Lamp off. "Goodnight." Silence. Then somebody answers.'],
-  [41.5, 'terror', 43.0, 'Extreme close-up', 'Snap zoom.'],
-  [44.5, 'return', 50.3, 'Medium-full', 'She is back. The furniture agrees with her. He raises a hopeful hand.'],
-  [52, 'stare', 52.7, 'Extreme close-up', 'The band stops. Nobody blinks.'],
-  [53.5, 'porch', 55.8, 'Full, iris out', 'Outside in his blanket. The suitcase waves.'],
+const ALL = [ // start, id, storyboard time, framing, note
+  [0, 'window', 1.3, 'Full, slow push', 'His noble pose. She taps her foot.'],
+  [2, 'profile', 3.6, 'Close-up', 'The pencil he is nibbling looks at us.'],
+  [4, 'title', 5, 'Full, locked', 'Door shut. He celebrates. The furniture exchanges looks.'],
+  [5.5, 'robbed', 9.6, 'Medium', 'How it used to be. The gooseflesh arrives as actual geese.'],
+  [10.5, 'blanket', 12.6, 'From above', 'How it is now. One man, whole blanket.'],
+  [13.5, 'snooze', 16.55, 'Insert, punch-ins', 'The clock is flattened, faster and faster. Day, night, day.'],
+  [19.5, 'fridge1', 21.5, 'Full, locked', 'A feast. The fridge beams.'],
+  [23, 'fridge2', 25, 'Same shot', 'One lemon. The fridge is asleep. He is a puddle.'],
+  [27, 'read', 29.4, 'Medium', 'The lamp reads over his shoulder.'],
+  [31.5, 'dark', 35.4, 'Same shot, very long', 'He plumps, kicks, mumbles, lamp off. His "goodnight" drifts away into the dark. Eyes open.'],
+  [47.75, 'terror', 49.2, 'Extreme close-up', 'His "goodnight" floats back into his ear.'],
+  [50, 'return', 51.6, 'Medium-full, no words', 'She wheels her suitcase in. He points at it, then at the door, hopeful.'],
+  [52.25, 'stare', 53, 'Extreme close-up, no words', 'The band stops. Nobody blinks.'],
+  [53.5, 'porch', 55.6, 'Full, iris out', 'Outside in his blanket. The suitcase waves.'],
 ];
-export const DUR = 58;
-export const LINES = [ // id, start, caption (null = no caption)
-  ['l01', 0.3, "My wife says I wouldn't last a week alone."],
-  ['l02', 3.7, 'Nonsense. I am a lone, enigmatic figure.'],
-  ['l03', 7.2, 'So when she left, I ran an experiment.'],
-  ['l04', 11.2, 'The whole blanket is mine.'],
-  ['l05', 14.2, 'So is the snooze button.'],
-  ['l06', 17.7, 'Every day, I can decide what to eat.'],
-  ['l07', 21.2, 'Every day, I have to decide what to eat.'],
-  ['l08', 25.2, 'The shower is all mine.'],
-  ['l09', 27.7, 'So is all the hair.'],
-  ['l10', 30.7, 'I can read as late as I like.'],
-  ['l11', 33.7, 'When I say goodnight, no one answers.'],
-  ['l11b', 37.5, '“Goodnight.”'],
-  ['l12', 40.0, '“Goodnight.”'],
-  ['l13', 41.7, 'It is much worse when someone does.'],
-  ['l14', 44.6, 'My wife said this proved her point.'],
-  ['l15a', 46.85, 'But good science must be repeated.'],
-  ['l15b', 49.35, 'So I asked when she was leaving again.'],
-  ['l16', 53.8, 'And thus I perished, in the pursuit of science.'],
+// The sample stops the moment he switches off the light, mid-sentence, then the card.
+export const CUT = 37.25;
+export const SHOTS = FULL ? ALL : [...ALL.filter(s => s[0] < CUT), [CUT, 'end', 39, 'Card', 'Lights out. The suitcase waves us over.']];
+export const DUR = FULL ? 60 : 40;
+const TEXT = [ // id, start, [[offset, caption]...]: "Pro:" and "Con:" are on the stamp, so captions start after them
+  ['v01', .25, [[0, 'If I was not around, she says,'], [1.88, 'you would be bored stiff within the week.']]],
+  ['v02', 5.6, [[.4, 'You are not woken up by an AC draught'], [2.75, 'gooseflesh-ing its way up your limbs'], [4.82, 'because you have been robbed of your portion of the blanket.']]],
+  ['v03', 13.65, [[.4, 'Sole control of the blanket may lead to'], [2.75, 'an injudicious use of the ‘snooze alarm’ button.']]],
+  ['v04', 19.65, [[.35, 'Every day, you can decide what you want to eat.']]],
+  ['v05', 23.15, [[.35, 'Every day, you have to decide what you want to eat.']]],
+  ['v06', 27.15, [[.35, 'You can keep the lights on and read,'], [2.5, 'as late into the night as you wish.']]],
+  ['v07', 31.8, [[.4, 'When you plump your pillow,'], [1.62, 'kick out the blanket'], [2.62, 'and mumble goodnight as you switch off the light,'], [5.05, 'you do feel a little sad when the words are lost'], [7.68, 'in the silent gloom of the invading darkness.']]],
+  ['v08', 43.25, [[0, 'You do, of course, feel a great deal worse'], [3, 'when a raspy voice near your ear'], [4.45, 'whispers it back at you….']]],
+  ['v09', 53.65, [[0, 'And thus was my name added to the list'], [2.4, 'of those who have perished in the dogged pursuit of science.']]],
 ];
-export const STAMPS = { blanket: ['PRO', 'Day 1'], snooze: ['CON', 'Day 1'], fridge1: ['PRO', 'Day 2'], fridge2: ['CON', 'Day 4'], shower: ['PRO', 'Day 5'], drain: ['CON', 'Day 5'], read: ['PRO', 'Day 6'], dark: ['CON', 'Day 6'] };
+export const LINES = FULL ? TEXT : TEXT.filter(l => l[1] < CUT).map(([id, t, ps]) => [id, t, ps.filter(p => t + p[0] < CUT - .6)]).concat([['end', 37.6, []]]);
+export const STAMPS = { robbed: ['PRO', 'Waking Up'], blanket: ['PRO', 'Waking Up'], snooze: ['CON', 'Waking Up'], fridge1: ['PRO', 'Meal Planning'], fridge2: ['CON', 'Meal Planning'], read: ['PRO', 'Sleeping'], dark: ['CON', 'Sleeping'] };
 export const shotAt = t => { let i = 0; while (i < SHOTS.length - 1 && t >= SHOTS[i + 1][0]) i++; return i; };

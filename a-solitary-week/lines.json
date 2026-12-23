@@ -1,18 +1,52 @@
-[{"id":"l01","text":"My wife says I wouldn't last a week alone.","voice":"bm_george","speed":1.0},
-{"id":"l02","text":"Nonsense. I am a lone, enigmatic figure.","voice":"bm_george","speed":1.0},
-{"id":"l03","text":"So when she left, I ran an experiment.","voice":"bm_george","speed":1.0},
-{"id":"l04","text":"Pro. The whole blanket is mine.","voice":"bm_george","speed":1.0},
-{"id":"l05","text":"Con. So is the snooze button.","voice":"bm_george","speed":1.0},
-{"id":"l06","text":"Pro. Every day, I can decide what to eat.","voice":"bm_george","speed":1.0},
-{"id":"l07","text":"Con. Every day, I have to decide what to eat.","voice":"bm_george","speed":1.0},
-{"id":"l08","text":"Pro. The shower is all mine.","voice":"bm_george","speed":1.0},
-{"id":"l09","text":"Con. So is all the hair.","voice":"bm_george","speed":1.0},
-{"id":"l10","text":"Pro. I can read as late as I like.","voice":"bm_george","speed":1.0},
-{"id":"l11","text":"Con. When I say goodnight, no one answers.","voice":"bm_george","speed":1.0},
-{"id":"l11b","text":"Goodnight.","voice":"bm_george","speed":0.95},
-{"id":"l12","text":"Goodnight.","voice":"bm_lewis","speed":0.8},
-{"id":"l13","text":"It is much worse when someone does.","voice":"bm_george","speed":0.95},
-{"id":"l14","text":"My wife said this proved her point.","voice":"bm_george","speed":1.0},
-{"id":"l15a","text":"But good science must be repeated.","voice":"bm_george","speed":1.0},
-{"id":"l15b","text":"So I asked when she was leaving again.","voice":"bm_george","speed":1.0},
-{"id":"l16","text":"And thus I perished, in the pursuit of science.","voice":"bm_george","speed":0.95}]
+[
+ {
+  "id": "v01",
+  "text": "If I was not around, she says, you would be bored stiff within the week.",
+  "speed": 1.08
+ },
+ {
+  "id": "v02",
+  "text": "Pro: You are not woken up by an AC draught gooseflesh-ing its way up your limbs because you have been robbed of your portion of the blanket.",
+  "speed": 1.08
+ },
+ {
+  "id": "v03",
+  "text": "Con: Sole control of the blanket may lead to an injudicious use of the ‘snooze alarm’ button.",
+  "speed": 1.1
+ },
+ {
+  "id": "v04",
+  "text": "Pro: Every day, you can decide what you want to eat.",
+  "speed": 1.06
+ },
+ {
+  "id": "v05",
+  "text": "Con: Every day, you have to decide what you want to eat.",
+  "speed": 1.02
+ },
+ {
+  "id": "v06",
+  "text": "Pro: You can keep the lights on and read, as late into the night as you wish.",
+  "speed": 1.1
+ },
+ {
+  "id": "v07",
+  "text": "Con: When you plump your pillow, kick out the blanket and mumble goodnight as you switch off the light, you do feel a little sad when the words are lost in the silent gloom of the invading darkness.",
+  "speed": 1.1
+ },
+ {
+  "id": "v08",
+  "text": "You do, of course, feel a great deal worse when a raspy voice near your ear whispers it back at you….",
+  "speed": 1.05
+ },
+ {
+  "id": "v09",
+  "text": "And thus was my name added to the list of those who have perished in the dogged pursuit of science.",
+  "speed": 1.08
+ },
+ {
+  "id": "end",
+  "text": "Watch the full thing on YouTube.",
+  "speed": 1.14
+ }
+]
