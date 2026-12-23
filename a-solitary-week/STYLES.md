@@ -1,7 +1,7 @@
 # A Solitary Week: style options
 
 Faceless-channel comedy short, based on Rohan Banerjee's essay "A Solitary Week" (More Letters, Less News, Sep 2024).
-Status: waiting for a style pick. Next: storyboard, then final edit.
+**Status:** style 5 (1930s rubber hose, black and white) picked. The film is made in code, see `TREATMENT.md` and `storyboard/`.
 
 Each style has a day frame (premise) and a night frame (punchline) in `styles/`. Higgsfield image job ids, reusable as references:
 
