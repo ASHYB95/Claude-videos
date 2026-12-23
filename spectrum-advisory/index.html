@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>Spectrum Advisory Group explainer</title>
+<style>@font-face{font-family:Ser;src:url(fonts/gelasio-latin-400-normal.woff2)}@font-face{font-family:San;src:url(fonts/arimo-latin-400-normal.woff2)}
+body{margin:0;background:#888}canvas{display:block}body:not(.shoot) canvas{height:100vh;margin:auto}</style>
+<canvas id="c" width="1080" height="1920"></canvas><audio id="a" src="audio/mix.wav"></audio><script src="film.js"></script><script>
+// Preview: click to play. Render: render.js calls frame(i, fps, sub) (sub = motion-blur samples, 150 degree shutter).
+const cv=document.getElementById('c');let ready=init(cv).then(()=>draw(0));
+async function frame(i,fps,sub,type='image/png'){await ready;const n=W*H*4,acc=sub>1?new Uint16Array(n):0;
+ for(let s=0;s<sub;s++){draw(Math.min(DUR-.001,(i+(s/sub-.5)*(sub>1?.42:0))/fps));if(sub>1){const d=ctx.getImageData(0,0,W,H).data;for(let k=0;k<n;k++)acc[k]+=d[k]}}
+ if(sub>1){const im=ctx.createImageData(W,H);for(let k=0;k<n;k++)im.data[k]=Math.round(acc[k]/sub);ctx.putImageData(im,0,0)}
+ const b=await new Promise(r=>cv.toBlob(r,type,.92)),u=new Uint8Array(await b.arrayBuffer());let o='';for(let k=0;k<u.length;k+=32768)o+=String.fromCharCode.apply(null,u.subarray(k,k+32768));return btoa(o)}
+document.body.onclick=()=>{const a=document.getElementById('a');a.currentTime=0;a.play();(function l(){draw(Math.min(DUR-.001,a.currentTime));if(!a.ended)requestAnimationFrame(l)})()};
+</script>

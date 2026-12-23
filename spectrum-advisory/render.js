@@ -1,0 +1,13 @@
+// node render.js stills 1,2.5 outdir   |   node render.js video out.mp4
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),{spawn,execFileSync}=require('child_process');
+const FPS=30,DUR=30,FAST=[[2.2,3.2],[3.4,3.7],[4.2,4.5],[5.25,6.2],[9,10.1],[12.75,14.25],[14.4,15.5],[15.65,16.75],[16.8,18.25],[22.2,23.25],[26.2,27]],sub=i=>FAST.some(([a,b])=>i/30>=a&&i/30<=b)?24:6, // motion-blur samples per frame
+ [,,mode,a1,a2]=process.argv,mime={'.html':'text/html','.js':'text/javascript','.png':'image/png','.woff2':'font/woff2','.wav':'audio/wav'};
+const srv=http.createServer((q,r)=>{const f=path.join(__dirname,q.url.split('?')[0]==='/'?'index.html':q.url.split('?')[0]);fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':mime[path.extname(f)]||'application/octet-stream'});r.end(d)})});
+(async()=>{await new Promise(r=>srv.listen(0,r));const url='http://127.0.0.1:'+srv.address().port+'/';
+ const open=async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.log('ERR',e.message));await p.goto(url);await p.evaluate(()=>{document.body.classList.add('shoot');return ready});return[b,p]};
+ if(mode==='stills'){fs.mkdirSync(a2,{recursive:true});const[b,p]=await open();for(const t of a1.split(',')){const d=await p.evaluate(t=>frame(t*30,30,1,'image/jpeg'),+t);fs.writeFileSync(path.join(a2,(+t).toFixed(2).padStart(5,'0')+'.jpg'),Buffer.from(d,'base64'))}await b.close()}
+ else{const N=FPS*DUR,buf=new Map();let next=0,wr=0;const ff=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-framerate',FPS,'-c:v','png','-i','-','-i',path.join(__dirname,'audio/mix.wav'),'-vf','scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int+full_chroma_inp,format=yuv420p','-c:v','libx264','-preset','slow','-crf','15','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','256k','-t',DUR,'-movflags','+faststart',a1],{stdio:['pipe','inherit','inherit']});
+  const flush=async()=>{while(buf.has(wr)){const d=buf.get(wr);buf.delete(wr);wr++;if(!ff.stdin.write(d))await new Promise(r=>ff.stdin.once('drain',r));if(wr%150===0)console.log(wr+'/'+N)}};let lock=Promise.resolve();
+  await Promise.all([0,1,2,3].map(async()=>{const[b,p]=await open();while(next<N){const i=next++;const d=await p.evaluate(([i,f,s])=>frame(i,f,s),[i,FPS,sub(i)]);buf.set(i,Buffer.from(d,'base64'));lock=lock.then(flush);while(buf.size>40)await new Promise(r=>setTimeout(r,50))}await b.close()}));
+  await lock;ff.stdin.end();await new Promise(r=>ff.on('close',r))}
+ srv.close()})();
