@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:Ser;src:url(../fonts/gelasio-latin-400-normal.woff2)}
+@font-face{font-family:Ser;font-style:italic;src:url(../fonts/gelasio-latin-400-italic.woff2)}
+@font-face{font-family:San;src:url(../fonts/arimo-latin-400-normal.woff2)}
+@font-face{font-family:San;font-weight:700;src:url(../fonts/arimo-latin-700-normal.woff2)}
+*{box-sizing:border-box;margin:0}body{width:1800px;background:#fff;color:#1d2126;font:25px/1.4 San}
+header{background:#1d2126;color:#f6f5f1;padding:44px 60px;display:flex;justify-content:space-between;align-items:center}
+h1{font:400 54px/1.15 Ser}header p{font-size:26px;color:#dcc28c;margin-top:10px}header img{height:110px}
+main{display:grid;grid-template-columns:repeat(4,1fr);gap:54px 36px;padding:50px 60px 60px}
+img.f{width:100%;display:block;border-radius:10px;border:2px solid #cfc5b0}
+.t{display:flex;gap:14px;align-items:baseline;margin:20px 0 10px;font-weight:700;color:#785822}.t b{font:400 42px/1 Ser}
+.v{font:italic 29px/1.35 Ser;margin-bottom:12px}.d{color:#474c55}
+</style><header><div><h1>Spectrum Advisory Group: 30-second explainer</h1><p>Storyboard · vertical 9:16 · line animation from your company profile · voiceover, soft piano, readable on mute</p></div><img src="../brand/sprout-dark.png" style="filter:invert(1) hue-rotate(180deg)"></header><main id="m"></main><script>
+[["0:00–0:02","Your building has a history.","The old building draws itself in one stroke. Gold roots spread. A few residents and a cat in the windows."],
+["0:02–0:06","And everyone in it has a question about its future.","Camera pushes in. Windows light up and questions pop out, one after another."],
+["0:06–0:09","Negotiations. Legalities. Expectations.","Cut to dark. The bubbles collapse into one gold line, which knots tighter with every word."],
+["0:09–0:13","Spectrum Advisory Group is your independent guide.","The line is pulled straight and the knot is gone. The sprout grows, the logo settles, then the three client types appear."],
+["0:13–0:18","We test feasibility, build consensus, and compare developers fairly.","The line becomes a crane cable. Each stage lands as a new floor, on the beat."],
+["0:18–0:22","We help negotiate your terms: corpus, transit rent, safeguards.","Push into the fourth floor. Six windows light up, one per term."],
+["0:22–0:27","And we stay until you have the keys. New building. Same roots.","Pull back to the finished tower. Same residents, same cat, same gold roots. The keys question gets its answer."],
+["0:27–0:30","Start with a conversation.","The sprout becomes the logo. Contact details hold still so they can be read or screenshotted."]
+].forEach((a,i)=>m.innerHTML+=`<section><img class="f" src="f${i+1}.jpg"><div class="t"><b>${i+1}</b>${a[0]}</div><p class="v">“${a[1]}”</p><p class="d">${a[2]}</p></section>`)
+</script>

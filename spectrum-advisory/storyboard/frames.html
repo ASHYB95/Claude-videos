@@ -1,0 +1,96 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:Ser;src:url(../fonts/gelasio-latin-400-normal.woff2)}
+@font-face{font-family:San;src:url(../fonts/arimo-latin-400-normal.woff2)}
+@font-face{font-family:San;font-weight:700;src:url(../fonts/arimo-latin-700-normal.woff2)}
+body{margin:0;background:#888}svg{display:block}
+text{font-family:Ser}.s{font-family:San}
+</style><div id="r"></div><script>
+const C={cream:'#f6f5f1',ink:'#1d2126',gold:'#c4a46e',lg:'#dcc28c',dg:'#8a672e',beige:'#eae3d5',lit:'#efe0bd',grey:'#474c55',white:'#fff'};
+const L=(x1,y1,x2,y2,c=C.ink,w=9)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+const R=(x,y,w,h,c=C.ink,sw=9,f='none')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" stroke="${c}" stroke-width="${sw}" fill="${f}" stroke-linejoin="round"/>`;
+const P=(d,c=C.gold,w=8,f='none',x='')=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="${f}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`;
+const T=(x,y,s,t,c=C.ink,a='middle',k='')=>`<text x="${x}" y="${y}" font-size="${s}" fill="${c}" text-anchor="${a}" ${k}>${t}</text>`;
+const I=(n,x,y,w,h)=>`<image href="../brand/${n}.png" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
+const G=(t,b)=>`<g transform="${t}">${b}</g>`;
+// residents – all drawn in a 100x92 window, origin top-left
+const life={
+ cat:c=>P('M34 92 C28 66 36 52 46 48 L43 30 L53 38 L63 38 L73 30 L70 50 C78 60 78 78 74 92',c,5)+P('M74 86 C90 86 92 70 86 62',c,5),
+ plant:c=>P('M36 70 H66 L62 92 H40 Z',c,5)+P('M51 70 V44 M51 56 C36 54 32 42 34 34 C46 36 52 44 51 56 M51 50 C64 48 70 36 68 26 C56 28 50 38 51 50',c,5),
+ nani:c=>`<circle cx="50" cy="42" r="15" stroke="${c}" stroke-width="5" fill="none"/><circle cx="66" cy="30" r="6" stroke="${c}" stroke-width="5" fill="none"/>`+P('M22 92 C24 70 38 63 50 63 C62 63 76 70 78 92',c,5),
+ man:c=>`<circle cx="50" cy="40" r="15" stroke="${c}" stroke-width="5" fill="none"/>`+P('M20 92 C22 68 38 61 50 61 C62 61 78 68 80 92 M36 34 C42 24 58 24 64 34',c,5),
+ lamp:c=>P('M50 0 V26 M34 46 L42 26 H58 L66 46 Z',c,5),
+};
+// old society building: local width 640, ground at y=0, height ~ 740
+function win(x,y,o={}){let c=o.c||C.grey,b='';b+=R(x,y,120,100,c,5,o.lit?C.lit:(o.fill||'none'));
+ if(o.who)b+=G(`translate(${x+10} ${y+8})`,life[o.who](C.ink));else b+=L(x+60,y,x+60,y+100,c,5);return b}
+function oldB(who={},c=C.ink){let b='';
+ b+=R(245,-760,150,50,c)+L(-25,-710,665,-710,c)+L(0,-710,0,0,c)+L(640,-710,640,0,c);
+ for(let f=0;f<3;f++)for(let i=0;i<3;i++){let x=50+i*210,y=-665+f*172;b+=win(x,y,{who:who[f+''+i]});b+=L(x-18,y+122,x+138,y+122,c);}
+ b+=R(50,-145,120,80,C.grey,5)+R(470,-145,120,80,C.grey,5)+R(255,-150,130,150,c);
+ b+=L(672,-600,672,-10,C.gold,9);return b}
+const line=(x,y)=>P(`M${x} ${y} Q${x+78} ${y+16} ${x+156} ${y}`,C.ink,4)+P(`M${x+22} ${y+5} v46 h34 v-42 M${x+74} ${y+9} l-6 38 h46 l-6 -40`,C.ink,5,C.cream);
+const roots=(cx,y,s=1,c=C.gold,w=9)=>G(`translate(${cx} ${y}) scale(${s})`,
+ P('M0 8 C0 120 -4 200 12 330 M0 60 C-6 120 -90 150 -150 196 C-210 232 -240 262 -262 300 M-120 176 C-160 196 -178 232 -196 262 M0 60 C6 120 80 160 130 196 C200 226 250 262 270 306 M130 196 C170 220 190 250 206 284 M-116 8 C-120 90 -220 118 -330 178 M116 8 C120 90 230 124 340 184',c,w/s*1));
+// new tower: ground y=0
+function tower(o={}){let b='',c=C.ink,H=1010;
+ b+=R(0,-H,420,H,c,10)+R(420,-H+230,190,H-230,c,10);
+ const who=o.who||{};
+ for(let f=0;f<8;f++){let y=-H+42+f*112;const w=(x,ww,k)=>{b+=R(x,y,ww,66,C.grey,5,(o.lit&&!((f*3+x)%4==1))?C.lit:'none');if(who[k])b+=G(`translate(${x+ww/2-33} ${y+5}) scale(.66)`,life[who[k]](c))};
+  w(34,84,f+'0');w(302,84,f+'2');
+  b+=R(160,y+26,100,40,C.grey,5,o.lit&&f%3!=1?C.lit:'none')+L(210,y+26,210,y+66,C.grey,5)+L(148,y+72,272,y+72,c,9);
+  if(f>1){b+=R(470,y+16,90,60,C.grey,5,o.lit&&f%2?C.lit:'none');if(who[f+'3'])b+=G(`translate(485 ${y+18}) scale(.6)`,life[who[f+'3']](c))}}
+ b+=R(160,-88,100,88,c,9)+L(446,-H+30,446,-H+195,C.gold,9)+L(640,-690,640,-10,C.gold,9);return b}
+function bubble(x,y,w,t,tx,ty,o={}){const h=58+t.length*50,r=30;let f=o.f||C.white,c=o.c||C.ink;
+ const up=ty<y;const by=up?y:y+h;const bx=Math.max(x+50,Math.min(x+w-90,tx-20));
+ let d=`M${x+r} ${y} `+(up?`H${bx} L${tx} ${ty} L${bx+40} ${y} `:'')+`H${x+w-r} Q${x+w} ${y} ${x+w} ${y+r} V${y+h-r} Q${x+w} ${y+h} ${x+w-r} ${y+h} `+(!up?`H${bx+40} L${tx} ${ty} L${bx} ${y+h} `:'')+`H${x+r} Q${x} ${y+h} ${x} ${y+h-r} V${y+r} Q${x} ${y} ${x+r} ${y} Z`;
+ return P(d,c,7,f)+t.map((s,i)=>T(x+w/2,y+68+i*50,46,s,o.tc||C.ink)).join('')}
+function knot(cx,cy,r,n=900){let p=[];for(let i=0;i<=n;i++){let u=i/n,t=u*Math.PI*2*11,e=Math.min(1,Math.sin(Math.PI*u)*2.2);
+ let q=.50+.13*Math.sin(t*.37+1),mx=.42*Math.sin(t*.29+.6)+.12*Math.sin(t*.71),my=.40*Math.cos(t*.23+.2)+.10*Math.cos(t*.53);
+ p.push([cx+r*(mx*e+q*Math.cos(t)*(1+.35*Math.sin(t*.19))*(.35+.65*e)),cy+r*(my*e+q*Math.sin(t)*(1-.3*Math.sin(t*.27))*(.35+.65*e))])}return p}
+const poly=p=>'M'+p.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join(' L');
+const F={
+1(){let b='';b+=T(540,300,112,'Your building')+T(540,428,112,'has a history.');
+ b+=G('translate(220 1430)',oldB({'00':'man','01':'plant','10':'nani','11':'cat'}));
+ b+=L(60,1430,1020,1430,C.ink,10)+roots(540,1430,1.15);return [C.cream,b]},
+2(){let b='';b+=T(540,250,92,'Everyone in it')+T(540,356,92,'has a question.');
+ b+=G('translate(110 1930) scale(1.35)',oldB({'00':'man','01':'plant','02':'nani','10':'nani','11':'cat','12':'man','21':'nani'}));
+ b+=bubble(40,560,450,['How much area','will I get?'],262,1078)+bubble(560,660,470,['Which developer','do we trust?'],822,1078);
+ b+=bubble(26,1470,412,['Where do we live','until it’s ready?'],262,1384,{f:C.ink,tc:C.cream})+bubble(646,1470,404,['What if the','work stalls?'],822,1384,{f:C.ink,tc:C.cream});
+ b+=bubble(300,1705,480,['When do we','get the keys?'],545,1616,{f:C.gold});
+ return [C.cream,b]},
+3(){let b='';const k=knot(580,1230,385);
+ const p0=k[0],p1=k[3],q0=k.at(-1),q1=k.at(-4),d=(a,b,s)=>{const l=Math.hypot(a[0]-b[0],a[1]-b[1]);return [a[0]+(a[0]-b[0])/l*s,a[1]+(a[1]-b[1])/l*s]};
+ const h0=d(p0,p1,260),h1=d(q0,q1,260);
+ b+=P(`M-20 1760 C260 1760 ${h0} ${p0} `+poly(k).replace('M','L')+` C${h1} 860 1760 1100 1760`,C.gold,8);
+ b+=T(90,300,116,'Negotiations.',C.cream,'start')+T(90,440,116,'Legalities.',C.cream,'start')+T(90,580,116,'Expectations.',C.cream,'start');
+ return [C.ink,b]},
+4(){let b='';const w=860,h=w*1687/2000;b+=I('logo-dark',110,170,w,h);
+ b+=T(540,1010,58,'Independent guidance',C.grey)+T(540,1084,58,'through redevelopment',C.grey);
+ b+=P('M-20 1240 H700 C800 1240 880 1236 890 1186 C896 1146 836 1140 826 1184 C812 1250 900 1262 960 1226 C1010 1196 1000 1150 966 1156 C926 1164 950 1250 1100 1244',C.gold,10);
+ [['ic-society','Housing','societies'],['ic-landowner','Landowners',''],['ic-family','Families','']].forEach((a,i)=>{let x=200+i*340;b+=`<circle cx="${x}" cy="1450" r="104" fill="${C.ink}"/>`+I(a[0],x-62,1388,124,124)+T(x,1630,52,a[1])+T(x,1690,52,a[2])});
+ return [C.cream,b]},
+5(){let b='';b+=T(540,230,84,'With you from first')+T(540,330,84,'exploration to handover');
+ const fl=(y,n,t,f,h=290)=>{let g=`<rect x="120" y="${y}" width="840" height="${h}" fill="${f}"/>`+T(172,y+112,84,n,C.dg,'start')+T(250,y+108,62,t,C.ink,'start');for(let i=0;i<5;i++)g+=R(172+i*152,y+172,128,74,C.gold,5);return g+P(`M120 ${y+h} V${y} H960 V${y+h}`,C.ink,9)};
+ b+=fl(1440,1,'Feasibility',C.white)+fl(1150,2,'Consensus',C.beige);
+ b+=G('rotate(-1.6 540 860)',fl(790,3,'Developer selection',C.white)+L(120,1080,960,1080,C.ink,9)+P('M150 786 L540 610 L930 786',C.gold,8));
+ b+=P('M540 610 V560 a24 24 0 1 0 -24 -24',C.gold,8)+L(540,512,540,400,C.gold,8);
+ b+=L(30,1730,1050,1730,C.ink,10)+roots(540,1730,.95);return [C.cream,b]},
+6(){let b='';b+=`<rect x="0" y="0" width="1080" height="1920" fill="${C.beige}"/>`;b+=T(80,250,84,'4',C.dg,'start')+T(146,246,50,'Commercial and legal structuring',C.dg,'start')+T(80,372,84,'The terms we help',C.ink,'start')+T(80,470,84,'you negotiate',C.ink,'start');
+ [['corpus','Corpus'],['rent','Transit rent'],['area','Area benefits'],['guarantee','Bank guarantees'],['timeline','Timelines'],['safeguard','Safeguards']].forEach((a,i)=>{let x=80+(i%2)*480,y=580+Math.floor(i/2)*410,on=i<5;b+=R(x,y,440,340,C.ink,9,i<4?C.lit:C.cream);b+=L(x,y+366,x+440,y+366,C.ink,11);b+=I('ic-'+a[0],x+140,y+44,160,160)+T(x+220,y+284,51,a[1])});
+ return [C.beige,b]},
+7(){let b='';b+=T(540,120,48,'5&#160;&#160;Execution and handover',C.dg)+T(540,240,104,'New building.')+T(540,358,104,'Same roots.',C.dg);
+ const x=215,y=1590,h=165;b+=I('sprout-dark',x+210-h*.44,y-1010-h*1.04-4,h*1113/1400*1.05,h*1.05);
+ b+=G(`translate(${x} ${y})`,tower({lit:1,who:{'02':'nani','10':'plant','22':'man','40':'cat','52':'nani','63':'man'}}));
+ b+=bubble(618,468,420,['We have the keys!'],586,650,{f:C.gold});
+ b+=L(60,y,1020,y,C.ink,10)+roots(540,y,.88);
+ return [C.cream,b]},
+8(){let b='';const w=800,h=w*1687/2000;b+=I('logo-light',140,150,w,h);
+ b+=T(540,960,84,'Start with a conversation',C.cream);
+ b+=L(140,1050,940,1050,C.gold,6);
+ b+=T(540,1176,68,'Ashok Bahirwani',C.cream)+T(540,1244,40,'Principal Redevelopment Advisor',C.lg,'middle','class="s"');
+ const row=(y,ic,t,s)=>`<circle cx="190" cy="${y}" r="62" fill="none" stroke="${C.gold}" stroke-width="4"/>`+I(ic,150,y-40,80,80)+T(290,y+18,s,t,C.cream,'start','class="s"');
+ b+=row(1410,'ic-whatsapp','+91 98922 12367',62)+row(1570,'ic-email','ashok.bahirwani@gmail.com',50);
+ return [C.ink,G('translate(0 70)',b)]}};
+const n=+location.hash.slice(1)||1,[bg,b]=F[n]();
+document.getElementById('r').innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920"><rect width="1080" height="1920" fill="${bg}"/>${b}</svg>`;
+</script>
