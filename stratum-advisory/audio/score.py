@@ -1,4 +1,4 @@
-# Original score for the Spectrum film: real grand piano samples (Salamander) + sampled strings (FluidR3). D major, 72 BPM, bars every 3.333 s.
+# Original score for the Stratum Advisory film: real grand piano samples (Salamander) + sampled strings (FluidR3). D major, 72 BPM, bars every 3.333 s.
 # Kept in the middle of the keyboard: no bells, no plucks, nothing above A5. The line snaps straight on bar 6 (20.0 s), where the strings enter.
 import numpy as np, os, subprocess, mido
 from scipy.signal import butter, sosfilt, fftconvolve

@@ -1,4 +1,4 @@
-# Captions from the spoken word times: python3 voices/srt.py > spectrum-explainer.srt
+# Captions from the spoken word times: python3 voices/srt.py > stratum-explainer.srt
 import json,pathlib
 d=pathlib.Path(__file__).parent;W=json.load(open(d/'words_raw.json'));f=lambda t:'%02d:%02d:%02d,%03d'%(t//3600,t//60%60,t%60,round(t%1*1000)%1000);C=[]
 for i,s,_ in json.load(open(d/'lines.json')):

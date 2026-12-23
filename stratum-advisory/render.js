@@ -1,6 +1,6 @@
 // node render.js stills 1,2.5 outdir   |   node render.js video out.mp4
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),{spawn,execFileSync}=require('child_process');
-const FPS=30,DUR=65.5,FAST=[[14.3,15.9],[18.9,20.9],[27.9,29.1],[30.5,31.4],[32.5,33.6],[34.2,36],[36.7,38.6],[39.2,40.9],[47.8,49.4],[56.2,57.6]],sub=i=>FAST.some(([a,b])=>i/30>=a&&i/30<=b)?20:4, // motion-blur samples per frame
+const FPS=30,DUR=65.5,FAST=[[14.3,15.9],[18.9,21.6],[27.9,29.1],[30.5,31.4],[32.5,33.6],[34.2,36],[36.7,38.6],[39.2,40.9],[47.8,49.4],[56.2,57.6]],sub=i=>FAST.some(([a,b])=>i/30>=a&&i/30<=b)?20:4, // motion-blur samples per frame
  [,,mode,a1,a2]=process.argv,mime={'.html':'text/html','.js':'text/javascript','.png':'image/png','.woff2':'font/woff2','.wav':'audio/wav'};
 const srv=http.createServer((q,r)=>{const f=path.join(__dirname,q.url.split('?')[0]==='/'?'index.html':q.url.split('?')[0]);fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':mime[path.extname(f)]||'application/octet-stream'});r.end(d)})});
 (async()=>{await new Promise(r=>srv.listen(0,r));const url='http://127.0.0.1:'+srv.address().port+'/';

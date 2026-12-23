@@ -1,4 +1,4 @@
-// Spectrum Advisory Group – 66 s explainer. Every frame is a pure function of time: draw(t).
+// Stratum Advisory – 65 s explainer. Every frame is a pure function of time: draw(t).
 // Beat grid: 72 BPM, bar lines every 3.333 s from 0; the line pulls straight on 20.0 s.
 // The voiceover sets the pace: section starts are in voices/lines.json, word times in voices/words_raw.json, and every cue below sits on its word.
 const W = 1080, H = 1920, DUR = 65.5;
@@ -115,7 +115,7 @@ function sprout(img, x, y, s, p = 1) {
   }
   ctx.drawImage(src, x, y, 1113 * s, 1400 * s);
 }
-const LT = [[0, 184], [255, 433], [501, 669], [726, 934], [982, 1173], [1234, 1411], [1481, 1675], [1756, 1999]], LT2 = [[245, 333], [371, 457], [487, 574], [610, 624], [664, 741], [774, 869], [909, 982], [1015, 1097], [1184, 1275], [1317, 1391], [1427, 1521], [1561, 1642], [1686, 1760]];
+const LT = [[151, 336], [382, 574], [634, 812], [844, 1080], [1086, 1278], [1338, 1533], [1605, 1849]], LT2 = [[490, 579], [639, 727], [780, 868], [927, 942], [1005, 1083], [1139, 1235], [1298, 1373], [1428, 1511]];  // from brand/make_wordmark.py
 function wordmark(img, x, y, k, t, t1, t2) {
   const row = (cols, y0, y1, t0, st) => cols.forEach(([a, b], i) => { const p = out(sg(t, t0 + i * st, .8)); if (p <= 0) return; const h = y1 - y0 + 6; clip(x + (a - 3) * k, y + (y0 - 3) * k, (b - a + 6) * k, h * k, () => ctx.drawImage(IMG[img], a - 3 < 0 ? 0 : a - 3, y0 - 3, Math.min(2000 - Math.max(0, a - 3), b - a + 6), h, x + Math.max(0, a - 3) * k, y + (y0 - 3 + (1 - p) * h * 1.05) * k, Math.min(2000 - Math.max(0, a - 3), b - a + 6) * k, h * k)); });
   row(LT, 1237, 1486, t1, .045); row(LT2, 1578, 1684, t2, .022);
@@ -197,10 +197,10 @@ function s12(t) { // 0–6 s: old building, then the questions
 function s4(t) { // logo and who it is for
   const k = 860 / 2000, X = 110, Y = 170, ly = mix(LY, 400, io(sg(t, 27.95, .95))), q = inn(sg(t, 28.2, .55));
   clip(0, 0, W, ly, () => G(() => {
-    const [sx, sy, s] = spIn(X, Y, k); sprout('sprout-dark', sx, sy, s, sg(t, 20.15, 1.9)); wordmark('logo-dark', X, Y, k, t, 20.2, 20.85);
-    rise(t, 22.05, 99, 540, 1010, 58, 'Independent guidance', C.grey); rise(t, 23.2, 99, 540, 1084, 58, 'through redevelopment', C.grey);
+    const [sx, sy, s] = spIn(X, Y, k); sprout('sprout-dark', sx, sy, s, sg(t, 20.15, 1.9)); wordmark('logo-dark', X, Y, k, t, 20.4, 21.0);
+    rise(t, 21.88, 99, 540, 1010, 58, 'Independent guidance', C.grey); rise(t, 22.97, 99, 540, 1084, 58, 'through redevelopment', C.grey);
   }, { a: 1 - q, y: -160 * inn(sg(t, 27.95, .85)) }));
-  [['ic-society', 'Housing', 'societies', 24.85], ['ic-landowner', 'Landowners', '', 26.08], ['ic-family', 'Families', '', 26.93]].forEach(([ic, a, b, t0], i) => {
+  [['ic-society', 'Housing', 'societies', 24.39], ['ic-landowner', 'Landowners', '', 25.6], ['ic-family', 'Families', '', 26.42]].forEach(([ic, a, b, t0], i) => {
     const x = 200 + i * 340, p = back(sg(t, t0, .65)), o = inn(sg(t, 27.9 + i * .06, .5));
     G(() => { G(() => { circ(x, 1450, 104, null, 0, C.ink); ctx.drawImage(IMG[ic], x - 62, 1388, 124, 124); }, { s: p, ox: x, oy: 1450 }); const v = out(sg(t, t0 + .12, .7)); G(() => { T(x, 1630, 52, a); if (b) T(x, 1690, 52, b); }, { a: v, y: 24 * (1 - v) }); }, { a: 1 - o, y: 240 * o });
   });
